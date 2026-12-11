@@ -48,6 +48,8 @@ watch(
 
 <style scoped lang="scss">
 .hdr {
+  position: relative;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,13 +107,17 @@ watch(
   }
   .hdr__menu {
     display: none;
-    width: 100%;
+    position: absolute;
+    top: calc(100% - 10px);
+    left: 32px;
+    right: 32px;
+    box-shadow: 0 24px 60px #000c;
     flex-direction: column;
     align-items: stretch;
     gap: 18px;
     padding: 20px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: #0e0e15;
+    border: 1px solid var(--line-hi);
     border-radius: 16px;
   }
   .hdr__menu.is-open {
@@ -123,6 +129,15 @@ watch(
     align-items: flex-start;
     gap: 18px;
     font-size: 17px;
+  }
+}
+</style>
+
+<style lang="scss">
+@media (max-width: 599px) {
+  .hdr__menu {
+    left: 20px !important;
+    right: 20px !important;
   }
 }
 </style>

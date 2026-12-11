@@ -33,9 +33,9 @@
         class="tile bcard fd"
         :style="{ animationDelay: `${i * 0.07}s` }"
       >
-        <div class="bcard__art" :class="{ alt: i % 2 }" aria-hidden="true">{{
-          p.category[0]
-        }}</div>
+        <div class="bcard__art">
+          <PostCover :slug="p.slug" :label="p.title" />
+        </div>
         <div class="bcard__body">
           <div class="bcard__meta mono">
             <span>{{ p.category }}</span>
@@ -59,6 +59,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import PostCover from "@/components/PostCover.vue";
 import CtaBand from "@/components/CtaBand.vue";
 import { usePageMeta } from "@/composables/seo";
 import { categories, visiblePosts } from "@/data/blog";
@@ -78,13 +79,15 @@ const list = computed(() =>
 
 <style scoped lang="scss">
 .bhead {
-  padding: 36px 0 24px;
+  padding-top: 36px;
+  padding-bottom: 24px;
 }
 .bfilters {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 8px 0 32px;
+  padding-top: 8px;
+  padding-bottom: 32px;
 }
 .bgrid {
   display: flex;

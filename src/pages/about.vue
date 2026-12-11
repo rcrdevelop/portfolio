@@ -15,11 +15,12 @@
           <span class="pill">Venezuela · GMT-4</span>
           <span class="pill">Español + English</span>
           <span class="pill">100% remoto</span>
+          <span class="pill">Papá</span>
         </div>
       </div>
       <img
-        :src="SITE.photo"
-        alt="Ricardo Contreras"
+        :src="SITE.photo2"
+        alt="Ricardo Contreras con lentes de sol frente al mar"
         class="ahero__img fd"
         width="380"
         height="475"
@@ -49,6 +50,30 @@
           pago y servicios en la nube, y en productos propios como OVS, un SaaS
           para tiendas Shopify.</p
         >
+      </div>
+    </section>
+
+    <section class="wrap section rv amove">
+      <img
+        :src="SITE.photo3"
+        alt="Ricardo Contreras abrazando a su hijo"
+        class="amove__img"
+        width="380"
+        height="475"
+        loading="lazy"
+      />
+      <div class="amove__txt">
+        <div class="sec-label"><span class="suit">♥</span> LO QUE ME MUEVE</div>
+        <h2 class="h2-xl">Soy papá, y eso lo cambia todo.</h2>
+        <p class="lede">
+          Ser papá es una de mis mayores motivaciones. Quiero construir un
+          futuro sólido para mi familia y enseñar con el ejemplo: constancia,
+          disciplina y trabajo bien hecho.
+        </p>
+        <p class="lede">
+          Por eso cuido cada proyecto como si fuera propio: detrás de cada
+          entrega hay alguien a quien le debo un buen resultado.
+        </p>
       </div>
     </section>
 
@@ -234,6 +259,31 @@ const hobbies = [
   border-radius: 24px;
   border: 1px solid #3d3d50;
   box-shadow: 14px 14px 0 var(--ac2);
+}
+.amove {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 48px;
+  align-items: center;
+}
+.amove__img {
+  flex: 0 1 380px;
+  min-width: 260px;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 24px;
+  border: 1px solid #3d3d50;
+  box-shadow: -14px 14px 0 var(--ac2);
+}
+.amove__txt {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.amove__txt .lede {
+  margin: 0 0 16px;
 }
 .astory {
   display: flex;

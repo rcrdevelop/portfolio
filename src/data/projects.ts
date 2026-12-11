@@ -9,6 +9,8 @@ export interface Project {
   repo?: string;
   shot?: string;
   featured?: boolean;
+  /** Producto en producción (no es una demo). */
+  live?: boolean;
 }
 
 export const projects: Project[] = [
@@ -21,8 +23,9 @@ export const projects: Project[] = [
       "SaaS propio para tiendas Shopify: conversión masiva de imágenes a WebP y alt text generado con IA, con backups automáticos y rollback de un clic.",
     features: ["WebP Bulk", "AI Alt Text", "Auto-backup", "Rollback"],
     url: "https://ovs.3xerries.tech",
-    shot: "/images/projects/live-ovs.png",
-    featured: true
+    shot: "/images/projects/live-ovs.webp",
+    featured: true,
+    live: true
   },
   {
     id: 9,
@@ -33,7 +36,8 @@ export const projects: Project[] = [
       "SaaS propio de trading journal: auto-sync read-only de operaciones, Radar con 52 checks de leaks, backtesting con replay y ROI real por prop firm. Bilingüe EN/ES.",
     features: ["Auto-sync", "Radar", "Backtesting", "Prop Firms"],
     url: "https://www.novatradejournal.com",
-    shot: "/images/projects/live-novatrade.png"
+    shot: "/images/projects/live-novatrade.webp",
+    live: true
   },
   {
     id: 1,

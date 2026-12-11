@@ -23,6 +23,7 @@ usePageMeta(
 
 <style scoped>
 .chead {
-  padding: 36px 0 8px;
+  padding-top: 36px;
+  padding-bottom: 8px;
 }
 </style>

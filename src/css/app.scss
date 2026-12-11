@@ -122,7 +122,7 @@ body {
   color: var(--body);
 }
 .section {
-  padding: 0 0 88px;
+  padding-bottom: 88px;
 }
 .section__head {
   margin-bottom: 32px;
@@ -130,6 +130,9 @@ body {
 
 // ---------- Botones ----------
 .btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -142,15 +145,29 @@ body {
   font-weight: 700;
   cursor: pointer;
   transition:
-    transform 0.25s,
-    box-shadow 0.25s,
-    filter 0.25s,
-    background 0.25s;
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.35s,
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    letter-spacing 0.3s;
+}
+.btn::before,
+.btn::after {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 .btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px #000b;
-  filter: brightness(1.12);
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+.btn:active {
+  transform: translateY(0) scale(0.96) rotate(0);
+  transition-duration: 0.1s;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 3px;
 }
 .btn[disabled] {
   opacity: 0.7;
@@ -158,31 +175,122 @@ body {
   transform: none;
   box-shadow: none;
 }
+
+// Todos los botones comparten el efecto del principal: barrido de luz,
+// elevación con giro y un palo que "se reparte" desde la derecha.
 .rcr .btn--primary,
-.rcr .btn--primary:hover {
+.rcr .btn--outline,
+.rcr .btn--dark,
+.rcr .btn--ghost {
+  &::before {
+    content: "";
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      #ffffff55 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+  }
+  &::after {
+    right: 14px;
+    top: 50%;
+    font-size: 22px;
+    opacity: 0;
+    transform: translate(18px, -50%) rotate(40deg);
+    transition:
+      transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+      opacity 0.3s;
+  }
+  &:hover {
+    padding-right: 40px;
+    &::before {
+      transform: translateX(120%);
+      transition: transform 0.7s ease;
+    }
+    &::after {
+      opacity: 0.95;
+      transform: translate(0, -50%) rotate(0);
+    }
+  }
+}
+.rcr .btn--primary {
   background: var(--ac2);
   color: #fff;
+  &::after {
+    content: "♠";
+  }
+  &:hover {
+    background: #2349b8;
+    box-shadow:
+      0 0 0 2px #7cc4ff66,
+      0 14px 34px #1b3a94aa,
+      0 0 30px #c8102e55;
+  }
 }
-.rcr .btn--dark,
-.rcr .btn--dark:hover {
-  background: #08080b;
-  color: #fff;
-}
-.rcr .btn--outline,
-.rcr .btn--outline:hover {
+.rcr .btn--outline {
   border: 2px solid var(--ac);
   color: #fff;
+  background: transparent;
+  &::after {
+    content: "♥";
+    color: #ff4d6a;
+  }
+  &:hover {
+    background: #7cc4ff1f;
+    box-shadow:
+      0 0 0 2px #7cc4ff55,
+      0 14px 34px #7cc4ff33,
+      0 0 30px #c8102e44;
+  }
+}
+.rcr .btn--dark {
+  background: #08080b;
+  color: #fff;
+  border-color: #3d3d50;
+  &::after {
+    content: "♣";
+  }
+  &:hover {
+    border-color: #ff4d6a;
+    background: #14080c;
+    box-shadow:
+      0 0 0 2px #ff4d6a55,
+      0 14px 34px #c8102e66;
+  }
 }
 .rcr .btn--ghost {
   border-color: var(--line-hi);
   color: var(--body);
   background: transparent;
+  &::after {
+    content: "♦";
+    color: var(--ac);
+  }
+  &:hover {
+    border-color: var(--ac);
+    color: #fff;
+    background: #7cc4ff14;
+    box-shadow: 0 12px 28px #7cc4ff2e;
+  }
 }
 .rcr .btn--ghost[aria-pressed="true"],
 .rcr .btn--ghost[aria-selected="true"] {
   background: var(--ac2);
   border-color: var(--ac);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before,
+  .btn::after {
+    transition: none !important;
+  }
+  .btn:hover {
+    transform: none;
+  }
 }
 
 .pill {

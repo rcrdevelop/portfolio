@@ -27,21 +27,37 @@
         </div>
       </header>
 
+      <div class="pcover"
+        ><PostCover :slug="post.slug" :label="post.title"
+      /></div>
+
       <div class="pbody">
         <aside class="toc pbody__toc" aria-label="En este artículo">
           <div class="pbody__toc-h mono">EN ESTE ARTÍCULO</div>
-          <a v-for="h in headings" :key="h.id" :href="`#${h.id}`">{{
-            h.text
-          }}</a>
+          <a
+            v-for="h in headings"
+            :key="h.id"
+            :href="`#${h.id}`"
+            :class="{ 'is-active': h.id === active }"
+            :aria-current="h.id === active ? 'location' : undefined"
+            >{{ h.text }}</a
+          >
           <div class="pbody__toc-h mono" style="margin-top: 28px"
             >COMPARTIR</div
           >
-          <a
-            :href="shareHref"
-            class="btn btn--ghost"
-            style="display: inline-flex; padding: 11px 18px"
-            >Enviar por correo</a
-          >
+          <div class="pshare">
+            <button type="button" class="btn btn--ghost" @click="copyLink">
+              {{ linkCopied ? "¡Enlace copiado!" : "Copiar enlace" }}
+            </button>
+            <a
+              class="btn btn--ghost"
+              :href="whatsappHref"
+              target="_blank"
+              rel="noopener"
+              >WhatsApp</a
+            >
+            <a class="btn btn--ghost" :href="shareHref">Correo</a>
+          </div>
         </aside>
 
         <article class="pbody__art">
@@ -124,8 +140,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import PostCover from "@/components/PostCover.vue";
 import CtaBand from "@/components/CtaBand.vue";
 import { usePageMeta } from "@/composables/seo";
 import { SITE } from "@/config/site";
@@ -158,6 +175,47 @@ const shareHref = computed(
   () =>
     `mailto:?subject=${encodeURIComponent(post?.title ?? "")}&body=${encodeURIComponent(`${SITE.url}/blog/${slug}`)}`
 );
+
+const postUrl = `${SITE.url}/blog/${slug}`;
+const whatsappHref = computed(
+  () =>
+    `https://wa.me/?text=${encodeURIComponent(`${post?.title ?? ""} ${postUrl}`)}`
+);
+const linkCopied = ref(false);
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(
+      import.meta.env.DEV ? window.location.href : postUrl
+    );
+    linkCopied.value = true;
+    setTimeout(() => (linkCopied.value = false), 1800);
+  } catch {
+    linkCopied.value = false;
+  }
+}
+
+// Resalta en el índice la sección que se está leyendo.
+const active = ref("");
+function updateActive() {
+  const hs = headings.value;
+  let cur = hs[0]?.id ?? "";
+  for (const h of hs) {
+    const el = document.getElementById(h.id);
+    if (el && el.getBoundingClientRect().top <= 160) cur = h.id;
+  }
+  if (
+    window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 &&
+    hs.length
+  ) {
+    cur = hs[hs.length - 1]!.id;
+  }
+  active.value = cur;
+}
+onMounted(() => {
+  updateActive();
+  window.addEventListener("scroll", updateActive, { passive: true });
+});
+onBeforeUnmount(() => window.removeEventListener("scroll", updateActive));
 
 const copied = ref<number | null>(null);
 async function copy(code: string, i: number) {
@@ -209,7 +267,8 @@ async function copy(code: string, i: number) {
 .phd {
   max-width: 860px;
   margin: 0 auto;
-  padding: 32px 0 36px;
+  padding-top: 32px;
+  padding-bottom: 36px;
 }
 .phd__crumb {
   font-size: 13px;
@@ -251,13 +310,22 @@ async function copy(code: string, i: number) {
   color: var(--ac);
 }
 
+.pcover {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  aspect-ratio: 16 / 7;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #3d3d50;
+}
 .pbody {
   display: flex;
   flex-wrap: wrap;
   gap: 56px;
   justify-content: center;
   align-items: flex-start;
-  padding: 24px 0 72px;
+  padding-top: 24px;
+  padding-bottom: 72px;
 }
 .pbody__toc {
   flex: 0 1 260px;
@@ -270,6 +338,15 @@ async function copy(code: string, i: number) {
   letter-spacing: 2px;
   color: var(--muted);
   margin-bottom: 12px;
+}
+.pshare {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.pshare .btn {
+  padding: 11px 18px;
 }
 .pbody__art {
   flex: 1 1 560px;

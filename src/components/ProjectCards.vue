@@ -52,8 +52,8 @@
               :href="p.url"
               target="_blank"
               rel="noopener"
-              :aria-label="`Ver demo de ${p.name}`"
-              >Ver demo ↗</a
+              :aria-label="`${p.live ? 'Visitar sitio' : 'Ver demo'} de ${p.name}`"
+              >{{ p.live ? "Visitar sitio" : "Ver demo" }} ↗</a
             >
             <a
               v-if="p.repo"
@@ -74,10 +74,16 @@
 import { computed } from "vue";
 import { initials, projects } from "@/data/projects";
 
-defineProps<{ detailed?: boolean }>();
+const props = defineProps<{ detailed?: boolean; limit?: number }>();
 
 const featured = computed(() => projects.find(p => p.featured));
-const rest = computed(() => projects.filter(p => !p.featured));
+const rest = computed(() => {
+  const r = projects.filter(p => !p.featured);
+  // limit = total de tarjetas visibles (destacado incluido)
+  return props.limit
+    ? r.slice(0, Math.max(props.limit - (featured.value ? 1 : 0), 0))
+    : r;
+});
 const host = (u: string) => new URL(u).host;
 </script>
 

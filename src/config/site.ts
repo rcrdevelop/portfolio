@@ -5,6 +5,8 @@ export const SITE = {
   email: "contact@rcrdevelop.dev",
   location: { city: "Venezuela", tz: "GMT-4" },
   photo: "/images/ricardo.jpg",
+  photo2: "/images/ricardo-2.jpg",
+  photo3: "/images/ricardo-3.jpg",
   social: {
     github: "https://github.com/rcrdevelop",
     linkedin: "https://www.linkedin.com/in/rcrdevelop"

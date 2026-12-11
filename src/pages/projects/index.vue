@@ -33,6 +33,7 @@ usePageMeta(
 
 <style scoped>
 .phead {
-  padding: 36px 0 40px;
+  padding-top: 36px;
+  padding-bottom: 40px;
 }
 </style>

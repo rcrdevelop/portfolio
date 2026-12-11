@@ -70,55 +70,79 @@
     </div>
 
     <!-- Arquitectura -->
-    <section id="arq" class="wrap arq rv">
-      <div class="arq__cards">
-        <div v-for="(n, i) in nodes" :key="n.name" class="arq__slot">
-          <button
-            type="button"
-            class="pc"
-            :class="{ 'is-on': i === sel }"
-            :aria-pressed="i === sel"
-            :aria-label="`${n.name}: ver detalle`"
-            @click="sel = i"
+    <section id="arq" class="wrap arq rv" aria-label="Capas de la arquitectura">
+      <div class="arq__desk">
+        <div class="arq__cards">
+          <div v-for="(n, i) in nodes" :key="n.name" class="arq__slot">
+            <button
+              type="button"
+              class="pc"
+              :class="{ 'is-on': i === sel }"
+              :aria-pressed="i === sel"
+              :aria-label="`${n.name}: ver detalle`"
+              @click="sel = i"
+            >
+              <span class="pc__idx suit" :style="{ color: suitColor(n.suit) }"
+                >{{ n.rank }}<br />{{ n.suit }}</span
+              >
+              <span class="pc__name">{{ n.name }}</span>
+              <span class="pc__tag">{{ n.tag }}</span>
+              <span class="pc__bar"></span>
+            </button>
+            <div class="arq__ptr" :style="{ opacity: i === sel ? 1 : 0 }"
+              ><span class="ptr"></span
+            ></div>
+          </div>
+        </div>
+        <div class="panel" aria-live="polite">
+          <div :key="sel" class="psweep"></div>
+          <div :key="`c${sel}`" class="pcont">
+            <div
+              class="panel__card suit"
+              :style="{ color: suitColor(cur.suit) }"
+            >
+              <span>{{ cur.rank }}</span
+              ><span>{{ cur.suit }}</span>
+            </div>
+            <div class="panel__txt">
+              <div class="panel__eyebrow"
+                >CAPA {{ sel + 1 }} DE {{ nodes.length }} · {{ cur.tag }}</div
+              >
+              <div class="panel__title">{{ cur.name }}</div>
+              <p class="panel__desc">{{ cur.desc }}</p>
+            </div>
+            <div class="panel__items">
+              <span
+                v-for="(t, i) in cur.items"
+                :key="t"
+                class="chip fd"
+                :style="{ animationDelay: `${i * 0.06}s` }"
+                >{{ t }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="arq__list">
+        <li v-for="(n, i) in nodes" :key="n.name" class="lay">
+          <div
+            class="lay__card suit"
+            :style="{ color: suitColor(n.suit) }"
+            aria-hidden="true"
           >
-            <span class="pc__idx suit" :style="{ color: suitColor(n.suit) }"
-              >{{ n.rank }}<br />{{ n.suit }}</span
-            >
-            <span class="pc__name">{{ n.name }}</span>
-            <span class="pc__tag">{{ n.tag }}</span>
-            <span class="pc__bar"></span>
-          </button>
-          <div class="arq__ptr" :style="{ opacity: i === sel ? 1 : 0 }"
-            ><span class="ptr"></span
-          ></div>
-        </div>
-      </div>
-
-      <div class="panel" aria-live="polite">
-        <div :key="sel" class="psweep"></div>
-        <div :key="`c${sel}`" class="pcont">
-          <div class="panel__card suit" :style="{ color: suitColor(cur.suit) }">
-            <span>{{ cur.rank }}</span
-            ><span>{{ cur.suit }}</span>
+            <span>{{ n.rank }}</span>
+            <span>{{ n.suit }}</span>
           </div>
-          <div class="panel__txt">
-            <div class="panel__eyebrow"
-              >CAPA {{ sel + 1 }} DE {{ nodes.length }} · {{ cur.tag }}</div
-            >
-            <div class="panel__title">{{ cur.name }}</div>
-            <p class="panel__desc">{{ cur.desc }}</p>
+          <div class="lay__body">
+            <div class="lay__eyebrow">CAPA {{ i + 1 }} · {{ n.tag }}</div>
+            <h3 class="lay__title">{{ n.name }}</h3>
+            <p class="lay__desc">{{ n.desc }}</p>
+            <div class="lay__chips">
+              <span v-for="t in n.items" :key="t" class="chip">{{ t }}</span>
+            </div>
           </div>
-          <div class="panel__items">
-            <span
-              v-for="(t, i) in cur.items"
-              :key="t"
-              class="chip fd"
-              :style="{ animationDelay: `${i * 0.06}s` }"
-              >{{ t }}</span
-            >
-          </div>
-        </div>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Historial -->
@@ -178,10 +202,10 @@
       <p class="lede section__head"
         >{{ projects.length }} proyectos desarrollados a lo largo de 6+ años.</p
       >
-      <ProjectCards />
+      <ProjectCards :limit="4" />
       <div class="more"
         ><router-link to="/projects" class="btn btn--outline"
-          >Ver todos con detalle →</router-link
+          >Ver los {{ projects.length }} proyectos →</router-link
         ></div
       >
     </section>
@@ -482,7 +506,8 @@ const services = [
   overflow: hidden;
   border-top: 1px solid #2a2a36;
   border-bottom: 1px solid #2a2a36;
-  padding: 16px 0;
+  padding-top: 16px;
+  padding-bottom: 16px;
   margin: 8px 0 56px;
 }
 .marquee__track {
@@ -606,7 +631,6 @@ const services = [
   border-top: 16px solid var(--ac);
   animation: pt 1.2s ease-in-out infinite;
 }
-
 .panel {
   position: relative;
   background: #0e0e15;
@@ -677,6 +701,100 @@ const services = [
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+.arq__list {
+  display: none;
+}
+@media (max-width: 899px) {
+  .arq__desk {
+    display: none;
+  }
+  .arq__list {
+    display: grid;
+  }
+}
+.arq__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.lay {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: #0e0e15;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+.lay:hover {
+  border-color: var(--ac);
+  transform: translateY(-3px);
+}
+.lay__card {
+  flex: none;
+  width: 84px;
+  height: 118px;
+  background: #fff;
+  border-radius: 12px;
+  border: 3px solid #e5e7eb;
+  box-shadow: 0 10px 24px #0008;
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lay__body {
+  min-width: 0;
+  flex: 1;
+}
+.lay__eyebrow {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--ac);
+}
+.lay__title {
+  font-family: var(--f-serif);
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  margin: 4px 0 0;
+}
+.lay__desc {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+  margin: 8px 0 14px;
+}
+.lay__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 479px) {
+  .lay {
+    padding: 18px;
+    gap: 16px;
+  }
+  .lay__card {
+    width: 62px;
+    height: 88px;
+    font-size: 22px;
+    border-radius: 10px;
+  }
+  .lay__title {
+    font-size: 24px;
+  }
 }
 
 .log-sec {
