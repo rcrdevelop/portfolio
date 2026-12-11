@@ -42,7 +42,7 @@ const termsRaw: Raw = [
     "Precios, anticipos y pagos",
     [
       "Salvo que la propuesta indique otra cosa: 50 % de anticipo para iniciar y 50 % contra entrega. Los proyectos largos pueden dividirse en hitos con pagos intermedios.",
-      "Las facturas se pagan dentro de los 7 días siguientes a su emisión. Pasado ese plazo puedo pausar el trabajo hasta regularizar el pago. Los precios se expresan en [MONEDA] y los métodos de pago aceptados se indican en la propuesta. Comisiones bancarias o de plataformas de pago corren por cuenta del cliente."
+      "Las facturas se pagan dentro de los 7 días siguientes a su emisión. Pasado ese plazo puedo pausar el trabajo hasta regularizar el pago. Los precios se expresan en USD (Dólares Estadounidenses) y los métodos de pago aceptados se indican en la propuesta. Comisiones bancarias o de plataformas de pago corren por cuenta del cliente."
     ]
   ],
   [
@@ -130,8 +130,8 @@ const termsRaw: Raw = [
     "ley",
     "Ley aplicable y disputas",
     [
-      "Estos términos se rigen por las leyes de [PAÍS/JURISDICCIÓN]. Antes de acudir a instancias formales, intentaremos resolver cualquier desacuerdo hablando de buena fe durante al menos 15 días.",
-      "Si no hay acuerdo, las partes se someten a los tribunales competentes de [CIUDAD/JURISDICCIÓN]."
+      "Estos términos se rigen por las leyes de Venezuela. Antes de acudir a instancias formales, intentaremos resolver cualquier desacuerdo hablando de buena fe durante al menos 15 días.",
+      "Si no hay acuerdo, las partes se someten a los tribunales competentes de Caracas, Venezuela."
     ]
   ],
   [
