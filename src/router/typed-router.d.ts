@@ -36,21 +36,6 @@ declare module 'vue-router/auto-routes' {
       '/',
       Record<never, never>,
       Record<never, never>,
-      | '//(index)'
-      | '//second'
-    >,
-    '//(index)': RouteRecordInfo<
-      '//(index)',
-      '/',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '//second': RouteRecordInfo<
-      '//second',
-      '/second',
-      Record<never, never>,
-      Record<never, never>,
       | never
     >,
     '/[...path]': RouteRecordInfo<
@@ -60,16 +45,37 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
-    '/about/': RouteRecordInfo<
-      '/about/',
+    '/about': RouteRecordInfo<
+      '/about',
       '/about',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/contact/': RouteRecordInfo<
-      '/contact/',
+    '/blog/': RouteRecordInfo<
+      '/blog/',
+      '/blog',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/blog/[slug]': RouteRecordInfo<
+      '/blog/[slug]',
+      '/blog/:slug',
+      { slug: ParamValue<true> },
+      { slug: ParamValue<false> },
+      | never
+    >,
+    '/contact': RouteRecordInfo<
       '/contact',
+      '/contact',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/privacy': RouteRecordInfo<
+      '/privacy',
+      '/privacy',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -81,9 +87,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/skills/': RouteRecordInfo<
-      '/skills/',
-      '/skills',
+    '/terms': RouteRecordInfo<
+      '/terms',
+      '/terms',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -104,24 +110,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
-        | '//(index)'
-        | '//second'
-      views:
-        | 'default'
-      pathParamNames:
-        | never
-    }
-    'src/pages/index/(index).vue': {
-      routes:
-        | '//(index)'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/index/second.vue': {
-      routes:
-        | '//second'
       views:
         | never
       pathParamNames:
@@ -135,17 +123,41 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'path'
     }
-    'src/pages/about/index.vue': {
+    'src/pages/about.vue': {
       routes:
-        | '/about/'
+        | '/about'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/contact/index.vue': {
+    'src/pages/blog/index.vue': {
       routes:
-        | '/contact/'
+        | '/blog/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/blog/[slug].vue': {
+      routes:
+        | '/blog/[slug]'
+      views:
+        | never
+      pathParamNames:
+        | 'slug'
+    }
+    'src/pages/contact.vue': {
+      routes:
+        | '/contact'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/privacy.vue': {
+      routes:
+        | '/privacy'
       views:
         | never
       pathParamNames:
@@ -159,9 +171,9 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/skills/index.vue': {
+    'src/pages/terms.vue': {
       routes:
-        | '/skills/'
+        | '/terms'
       views:
         | never
       pathParamNames:

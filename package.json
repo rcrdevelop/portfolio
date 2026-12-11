@@ -28,6 +28,9 @@
     "update:webp-refs": "node update-webp-refs.js"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@quasar/extras": "^2.1.0",
     "pinia": "^4.0.2",
     "quasar": "^2.32.3",

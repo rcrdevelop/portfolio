@@ -1,623 +1,764 @@
 <template>
-  <q-page>
-    <main class="bento-grid">
-      <!-- 1. Intro -->
-      <section
-        class="bento-card bento-card--pad intro-card animate-fade-up"
-        style="--i: 0"
-      >
-        <div class="bento-card-bg">
-          <img
-            src="/images/hero/home-hero.webp"
-            alt=""
-            aria-hidden="true"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="intro-content">
-          <div class="bento-label">Bienvenido</div>
-          <h1 class="intro-title text-weight-bold">
-            Hola, soy Ricardo Contreras, desarrollador fullstack freelance con
-            6+ años de experiencia.
-          </h1>
-          <p class="intro-text">
-            He evolucionado desde aplicaciones desktop en C# .NET hasta
-            arquitecturas complejas que integran plataformas de telefonía,
-            pasarelas de pago y servicios en la nube.
-          </p>
-          <p class="intro-text">
-            Mi enfoque combina solidez técnica con comprensión de negocio:
-            construyo productos que resuelven problemas reales.
-          </p>
-          <div class="intro-actions">
-            <a
-              class="bento-btn"
-              :href="SITE.social.github"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub"
+  <main>
+    <!-- Hero -->
+    <section class="wrap hero">
+      <div class="hero__coin-stage">
+        <div class="hero__persp">
+          <div class="coin-wrap">
+            <div
+              class="coin"
+              role="img"
+              aria-label="Ficha 3D con el logo RCR girando"
             >
-              <q-icon name="code" size="20px" />
-            </a>
-            <a
-              class="bento-btn"
-              :href="SITE.social.linkedin"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-            >
-              <q-icon name="work" size="20px" />
-            </a>
-            <a
-              class="bento-btn"
-              :href="`mailto:${SITE.email}`"
-              aria-label="Email"
-            >
-              <q-icon name="mail" size="20px" />
-            </a>
-            <q-btn
-              unelevated
-              color="primary"
-              label="Ver Proyectos"
-              to="/projects"
-              icon-right="arrow_forward"
-              class="q-ml-sm"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Stack & herramientas -->
-      <section
-        class="bento-card bento-card--pad stack-card animate-fade-up"
-        style="--i: 1"
-      >
-        <h2 class="text-h6 text-weight-bold q-mt-none q-mb-md">
-          Stack &amp; herramientas
-        </h2>
-        <div
-          v-for="group in stackGroups"
-          :key="group.label"
-          class="stack-group q-mb-md"
-        >
-          <div class="bento-label q-mb-xs">{{ group.label }}</div>
-          <div class="stack-chips">
-            <span v-for="item in group.items" :key="item" class="bento-chip">{{
-              item
-            }}</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Contacto -->
-      <section
-        class="bento-card bento-card--pad contact-card animate-fade-up"
-        style="--i: 2"
-      >
-        <h2 class="text-h6 text-weight-bold q-mt-none q-mb-md">
-          ¡Trabajemos juntos!
-        </h2>
-        <div class="bento-label q-mb-xs">Contacto</div>
-        <a :href="`mailto:${SITE.email}`" class="contact-link">{{
-          SITE.email
-        }}</a>
-        <div class="contact-meta">{{ SITE.location.city }} · Remote</div>
-
-        <div class="bento-label q-mt-lg q-mb-xs">Encuéntrame en</div>
-        <div class="column q-gutter-xs">
-          <a
-            :href="SITE.social.linkedin"
-            target="_blank"
-            rel="noopener"
-            class="contact-link"
-            >LinkedIn <q-icon name="north_east" size="12px"
-          /></a>
-          <a
-            :href="SITE.social.github"
-            target="_blank"
-            rel="noopener"
-            class="contact-link"
-            >GitHub <q-icon name="north_east" size="12px"
-          /></a>
-          <a :href="`mailto:${SITE.email}`" class="contact-link"
-            >Email <q-icon name="north_east" size="12px"
-          /></a>
-        </div>
-
-        <div class="q-mt-lg">
-          <div class="bento-label q-mb-xs">Disponibilidad</div>
-          <div class="row items-center q-gutter-sm">
-            <span class="status-dot"></span>
-            <span class="contact-status">Aceptando nuevos proyectos</span>
-          </div>
-          <div class="contact-meta"> Respuesta en menos de 24h </div>
-        </div>
-
-        <q-btn
-          flat
-          color="accent"
-          label="Contactar"
-          to="/contact"
-          icon-right="arrow_forward"
-          class="q-mt-lg self-start"
-          no-caps
-        />
-      </section>
-
-      <!-- 4. Timezone -->
-      <TimeZoneCard class="animate-fade-up" style="--i: 3" />
-
-      <!-- 5. Proyectos (link card con marquee) -->
-      <router-link
-        to="/projects"
-        class="bento-card bento-card--link projects-card animate-fade-up"
-        style="--i: 4"
-      >
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-row marquee-row--ltr">
-            <img
-              v-for="img in marqueeRowA"
-              :key="`a-${img}`"
-              :src="img"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="120"
-              height="72"
-            />
-          </div>
-          <div class="marquee-row marquee-row--rtl">
-            <img
-              v-for="img in marqueeRowB"
-              :key="`b-${img}`"
-              :src="img"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width="120"
-              height="72"
-            />
-          </div>
-        </div>
-        <div class="projects-card__scrim"></div>
-        <h2 class="text-h6 text-weight-bold projects-card__title q-ma-none">
-          Proyectos
-        </h2>
-        <q-icon name="north_east" class="bento-arrow" />
-      </router-link>
-
-      <!-- 6. Now -->
-      <section
-        class="bento-card bento-card--pad now-card animate-fade-up"
-        style="--i: 5"
-      >
-        <div class="row items-center justify-between">
-          <div class="row items-center q-gutter-sm">
-            <h2 class="text-h6 text-weight-bold q-ma-none">Ahora</h2>
-            <a
-              href="https://sive.rs/nowff"
-              target="_blank"
-              rel="noopener"
-              class="now-what"
-              >¿qué es esto?</a
-            >
-          </div>
-          <div class="now-date"><span class="now-dot"></span>{{ nowDate }}</div>
-        </div>
-        <p class="now-text q-mt-md">{{ SITE.now.text }}</p>
-        <router-link to="/projects" class="contact-link"
-          >ver plan <q-icon name="north_east" size="12px"
-        /></router-link>
-      </section>
-
-      <!-- 7. Link cards -->
-      <router-link
-        to="/skills"
-        class="bento-card bento-card--link link-card link-card--skills animate-fade-up"
-        style="--i: 7"
-      >
-        <h2 class="text-h6 text-weight-bold q-ma-none">Skills</h2>
-        <q-icon name="north_east" class="bento-arrow" />
-      </router-link>
-
-      <router-link
-        to="/about"
-        class="bento-card bento-card--link link-card link-card--about animate-fade-up"
-        style="--i: 8"
-      >
-        <h2 class="text-h6 text-weight-bold q-ma-none">Sobre mí</h2>
-        <q-icon name="north_east" class="bento-arrow" />
-      </router-link>
-
-      <!-- 8. Métricas -->
-      <section
-        class="bento-card bento-card--pad metrics-card animate-fade-up"
-        style="--i: 9"
-      >
-        <div class="metrics-row">
-          <div v-for="metric in metrics" :key="metric.label" class="metric">
-            <div class="text-h5 text-weight-bold metric-value">
-              {{ metric.value }}
+              <div
+                v-for="e in edge"
+                :key="e"
+                class="coin__edge"
+                :style="{ transform: `translateZ(${e}px)` }"
+              ></div>
+              <div class="coin__face" style="transform: translateZ(11px)"
+                ><RcrLogo :size="130"
+              /></div>
+              <div
+                class="coin__face"
+                style="transform: rotateY(180deg) translateZ(11px)"
+                ><RcrLogo :size="130"
+              /></div>
             </div>
-            <div class="metric-label">{{ metric.label }}</div>
           </div>
         </div>
-      </section>
-
-      <!-- 9. Footer card -->
-      <section
-        class="bento-card bento-card--pad footer-card animate-fade-up"
-        style="--i: 10"
+        <div class="coin-shadow"></div>
+      </div>
+      <div class="eyebrow"
+        >RICARDO CONTRERAS · FULLSTACK FREELANCE · 6+ AÑOS</div
       >
-        <span class="footer-line">
-          © 2026 · Hecho con
-          <q-icon name="favorite" color="accent" size="14px" /> usando Quasar +
-          Firebase.
+      <h1 class="h1-xl hero__title">
+        <span
+          v-for="(w, i) in titlePlain"
+          :key="w"
+          class="hw"
+          :style="{ animationDelay: `${i * 0.1}s` }"
+          >{{ w + " " }}</span
+        >
+        <em>
+          <span
+            v-for="(w, i) in titleAccent"
+            :key="w"
+            class="hw"
+            :style="{ animationDelay: `${0.25 + i * 0.1}s` }"
+            >{{ w + " " }}</span
+          >
+        </em>
+      </h1>
+      <p class="lede hw hero__lede" style="animation-delay: 0.7s">
+        Mi fuerte es el backend, pero entrego el producto entero. Toca una carta
+        y explora cómo conecto cada pieza de la arquitectura.
+      </p>
+      <div class="hero__cta hw" style="animation-delay: 0.85s">
+        <a class="btn btn--primary" href="#contacto">Hablemos</a>
+        <a class="btn btn--outline" href="#proyectos">Ver proyectos</a>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Tecnologías">
+      <div class="marquee__track">
+        <span v-for="(m, i) in marquee" :key="i" class="marquee__item">
+          <span aria-hidden="true">◆</span> {{ m }}
         </span>
-      </section>
-    </main>
-  </q-page>
+      </div>
+    </div>
+
+    <!-- Arquitectura -->
+    <section id="arq" class="wrap arq rv">
+      <div class="arq__cards">
+        <div v-for="(n, i) in nodes" :key="n.name" class="arq__slot">
+          <button
+            type="button"
+            class="pc"
+            :class="{ 'is-on': i === sel }"
+            :aria-pressed="i === sel"
+            :aria-label="`${n.name}: ver detalle`"
+            @click="sel = i"
+          >
+            <span class="pc__idx suit" :style="{ color: suitColor(n.suit) }"
+              >{{ n.rank }}<br />{{ n.suit }}</span
+            >
+            <span class="pc__name">{{ n.name }}</span>
+            <span class="pc__tag">{{ n.tag }}</span>
+            <span class="pc__bar"></span>
+          </button>
+          <div class="arq__ptr" :style="{ opacity: i === sel ? 1 : 0 }"
+            ><span class="ptr"></span
+          ></div>
+        </div>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <div :key="sel" class="psweep"></div>
+        <div :key="`c${sel}`" class="pcont">
+          <div class="panel__card suit" :style="{ color: suitColor(cur.suit) }">
+            <span>{{ cur.rank }}</span
+            ><span>{{ cur.suit }}</span>
+          </div>
+          <div class="panel__txt">
+            <div class="panel__eyebrow"
+              >CAPA {{ sel + 1 }} DE {{ nodes.length }} · {{ cur.tag }}</div
+            >
+            <div class="panel__title">{{ cur.name }}</div>
+            <p class="panel__desc">{{ cur.desc }}</p>
+          </div>
+          <div class="panel__items">
+            <span
+              v-for="(t, i) in cur.items"
+              :key="t"
+              class="chip fd"
+              :style="{ animationDelay: `${i * 0.06}s` }"
+              >{{ t }}</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section id="log" class="wrap section rv log-sec">
+      <div class="log-sec__head">
+        <div class="sec-label"><span class="suit">♥</span> HISTORIAL</div>
+        <h2 class="h2-xl">git log de mi carrera</h2>
+        <p class="lede"
+          >6+ años evolucionando el stack sin perder la base sólida.</p
+        >
+      </div>
+      <ol class="log-sec__list">
+        <li
+          v-for="(g, i) in log"
+          :key="g.tag"
+          class="log"
+          :style="{ animationDelay: `${i * 0.15}s` }"
+        >
+          <div class="log__rail">
+            <span
+              class="log__dot"
+              :style="{ background: g.c, boxShadow: `0 0 14px ${g.c}` }"
+            ></span>
+            <span class="log__line"></span>
+          </div>
+          <div>
+            <div class="log__tag" :style="{ color: g.c }">{{ g.tag }}</div>
+            <div class="log__msg">{{ g.msg }}</div>
+            <div class="log__sub">{{ g.sub }}</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Servicios -->
+    <section id="hacer" class="wrap section rv">
+      <div class="sec-label"><span class="suit">♣</span> SERVICIOS</div>
+      <h2 class="h2-xl section__head">Lo que puedo construir contigo</h2>
+      <div class="grid">
+        <div
+          v-for="v in services"
+          :key="v.n"
+          class="tile"
+          style="padding: 26px"
+        >
+          <div class="tile__num">{{ v.n }}</div>
+          <h3 class="tile__title">{{ v.t }}</h3>
+          <div class="tile__text">{{ v.d }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="wrap section rv">
+      <div class="sec-label"><span class="suit">♦</span> PROYECTOS</div>
+      <h2 class="h2-xl">Proyectos reales</h2>
+      <p class="lede section__head"
+        >{{ projects.length }} proyectos desarrollados a lo largo de 6+ años.</p
+      >
+      <ProjectCards />
+      <div class="more"
+        ><router-link to="/projects" class="btn btn--outline"
+          >Ver todos con detalle →</router-link
+        ></div
+      >
+    </section>
+
+    <!-- Sobre mí (teaser) -->
+    <section class="wrap section rv about-t">
+      <img
+        :src="SITE.photo"
+        alt="Ricardo Contreras"
+        class="about-t__img"
+        width="300"
+        height="400"
+        loading="lazy"
+      />
+      <div class="about-t__txt">
+        <h2 class="h2-xl">Cabeza fría, equipo y buen juego.</h2>
+        <p class="lede">
+          Póker, trading y LoL me dieron criterio para decidir bajo presión y
+          coordinar con otros. Eso es lo que llevo a cada proyecto de software.
+        </p>
+        <router-link to="/about" class="btn btn--outline"
+          >Conocer más sobre mí →</router-link
+        >
+      </div>
+    </section>
+
+    <div class="wrap"><ContactSection /></div>
+  </main>
 </template>
 
 <script setup lang="ts">
-import TimeZoneCard from "@/components/TimeZoneCard.vue";
-import { SITE } from "@/config/site";
+import { computed, ref } from "vue";
+import ContactSection from "@/components/ContactSection.vue";
+import ProjectCards from "@/components/ProjectCards.vue";
+import RcrLogo from "@/components/RcrLogo.vue";
 import { usePageMeta } from "@/composables/seo";
+import { SITE } from "@/config/site";
+import { projects } from "@/data/projects";
 
 usePageMeta(
-  "Inicio",
-  "Portafolio de Ricardo Contreras — desarrollador fullstack freelance. Proyectos reales desplegados: web, móviles y cloud con Vue, Quasar y Firebase.",
+  "Desarrollador fullstack freelance",
+  "Ricardo Contreras — desarrollador fullstack freelance con 6+ años de experiencia. Backend sólido, integraciones de pagos y telefonía, y despliegue en la nube.",
   "/"
 );
 
-const metrics = [
-  { value: "10+", label: "Proyectos" },
-  { value: "6+", label: "Años" },
-  { value: "15+", label: "Tecnologías" },
-  { value: "100%", label: "Satisfacción" }
-];
-
-const stackGroups = [
+const nodes = [
   {
-    label: "Lenguajes",
-    items: ["TypeScript", "JavaScript", "C#", "PHP", "Java", "SQL"]
+    rank: "A",
+    suit: "♠",
+    name: "API",
+    tag: "backend",
+    desc: "El corazón del sistema: servicios y APIs robustos, con lógica de negocio bien separada.",
+    items: ["Node.js", "Express", ".NET", "Spring Boot"]
   },
   {
-    label: "Frontend",
+    rank: "K",
+    suit: "♥",
+    name: "Cliente",
+    tag: "frontend",
+    desc: "Interfaces web rápidas y mantenibles que consumen la API sin fricción.",
     items: ["Vue 3", "Quasar", "Angular", "React", "Vuetify", "Liquid"]
   },
   {
-    label: "Backend",
-    items: ["Node.js", ".NET", "Spring Boot", "Express", "Firebase"]
+    rank: "Q",
+    suit: "♦",
+    name: "Datos",
+    tag: "persistencia",
+    desc: "Modelado y consultas para bases relacionales y documentales.",
+    items: ["MongoDB", "MariaDB", "MySQL", "Firestore", "SQL"]
   },
-  { label: "Datos", items: ["MongoDB", "MariaDB", "Firestore", "MySQL"] },
   {
-    label: "Cloud & herramientas",
-    items: ["Firebase", "Cloud Run", "Git", "Docker", "Vite"]
+    rank: "J",
+    suit: "♣",
+    name: "Pagos",
+    tag: "integración",
+    desc: "Integración de pasarelas de pago en productos reales, con foco en cobros fiables.",
+    items: ["Pasarelas de pago"]
   },
   {
-    label: "Negocio",
-    items: ["Shopify", "WordPress", "Pasarelas de pago", "SMS/Telefonía"]
+    rank: "10",
+    suit: "♠",
+    name: "Telefonía",
+    tag: "integración",
+    desc: "Integración de plataformas de telefonía y SMS dentro de tu producto.",
+    items: ["Plataformas de telefonía", "SMS"]
+  },
+  {
+    rank: "9",
+    suit: "♦",
+    name: "Nube",
+    tag: "despliegue",
+    desc: "Despliegue y operación en la nube, con contenedores y control de versiones.",
+    items: ["Firebase", "Cloud Run", "Docker", "Git", "Vite"]
+  }
+];
+const sel = ref(0);
+const cur = computed(() => nodes[sel.value]!);
+const suitColor = (s: string) =>
+  s === "♥" ? "#A3112A" : s === "♦" ? "#1E3A9F" : "#14141A";
+
+const titlePlain = ["Sistemas", "completos,"];
+const titleAccent = ["del", "backend", "al", "cliente."];
+const edge = [-9, -7, -5, -3, -1, 1, 3, 5, 7, 9];
+const tech = [
+  "Node.js",
+  ".NET",
+  "Spring Boot",
+  "Express",
+  "TypeScript",
+  "JavaScript",
+  "C#",
+  "PHP",
+  "Java",
+  "SQL",
+  "Vue 3",
+  "Quasar",
+  "Angular",
+  "React",
+  "Vuetify",
+  "Liquid",
+  "MongoDB",
+  "MariaDB",
+  "MySQL",
+  "Firestore",
+  "Firebase",
+  "Cloud Run",
+  "Docker",
+  "Git",
+  "Vite"
+];
+const marquee = [...tech, ...tech];
+
+const log = [
+  {
+    c: "#7CC4FF",
+    tag: "HEAD → main",
+    msg: "feat: telefonía, pagos y nube integrados",
+    sub: "Arquitecturas complejas en producción"
+  },
+  {
+    c: "#9DBBFF",
+    tag: "v2",
+    msg: "feat: producto fullstack",
+    sub: "Vue · Angular · React + Node.js · .NET · Spring Boot"
+  },
+  {
+    c: "#B4AFBA",
+    tag: "init",
+    msg: "init: aplicaciones desktop en C# .NET",
+    sub: "Donde empezó todo"
   }
 ];
 
-const projectThumbs = [
-  "/images/projects/poker-hud.webp",
-  "/images/projects/telephony.webp",
-  "/images/projects/real-estate/apartamento-centrico.webp",
-  "/images/projects/real-estate/casa-moderna.webp",
-  "/images/projects/shopify/vestido-elegante.webp",
-  "/images/projects/shopify/bolso-de-mano.webp"
+const services = [
+  {
+    n: "01",
+    t: "APIs y backends",
+    d: "Servicios en Node.js, .NET o Spring Boot, listos para crecer."
+  },
+  {
+    n: "02",
+    t: "Integraciones",
+    d: "Conecto pasarelas de pago y plataformas de telefonía a tu producto."
+  },
+  {
+    n: "03",
+    t: "Frontends",
+    d: "Vue, Angular o React con una UI cuidada y accesible."
+  },
+  {
+    n: "04",
+    t: "Nube y despliegue",
+    d: "Docker, Cloud Run y Firebase para publicar sin dolor."
+  }
 ];
-
-const marqueeRowA = [...projectThumbs, ...projectThumbs];
-const marqueeRowB = [...projectThumbs]
-  .reverse()
-  .concat(projectThumbs.slice().reverse());
-
-const nowDate = new Intl.DateTimeFormat("es-CO", {
-  day: "numeric",
-  month: "short",
-  year: "numeric"
-}).format(new Date(SITE.now.date));
 </script>
 
 <style scoped lang="scss">
-.bento-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-@media (min-width: 600px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
+@keyframes coinSpin {
+  to {
+    transform: rotateY(360deg);
   }
 }
-
-@media (min-width: 1024px) {
-  .bento-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding: 24px;
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-
-  .intro-card {
-    grid-column: span 3;
-    grid-row: span 2;
-  }
-  .stack-card {
-    grid-column: span 1;
-    grid-row: span 3;
-  }
-  .contact-card {
-    grid-column: span 1;
-    grid-row: span 2;
-  }
-  .metrics-card {
-    grid-column: span 2;
+  50% {
+    transform: translateY(-14px);
   }
 }
-
-// Intro
-.intro-card {
-  min-height: 420px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-}
-
-.intro-content {
-  position: relative;
-  z-index: 1;
-}
-
-.intro-title {
-  font-size: 2rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--bento-text);
-  margin: 14px 0 16px;
-}
-
-.intro-text {
-  color: var(--bento-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  max-width: 560px;
-  margin: 0 0 10px;
-}
-
-.intro-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 22px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 599px) {
-  .intro-card {
-    min-height: 0;
+@keyframes shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
   }
-  .intro-title {
-    font-size: 1.6rem;
+  50% {
+    transform: scale(0.8);
+    opacity: 0.3;
   }
 }
-
-// Stack
-.stack-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-// Contact
-.contact-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.contact-status {
-  color: var(--bento-text);
-  font-size: 0.9rem;
-}
-
-.contact-link {
-  color: var(--q-accent);
-  text-decoration: none;
-  font-size: 0.92rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.contact-link:hover {
-  text-decoration: underline;
-}
-
-.contact-meta {
-  color: var(--bento-muted);
-  font-size: 0.8rem;
-  margin-top: 4px;
-}
-
-// Projects marquee card
-.projects-card {
-  min-height: 160px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  text-decoration: none;
-  padding: 20px;
-}
-
-.marquee {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  opacity: 0.55;
-  overflow: hidden;
-}
-
-.marquee-row {
-  display: flex;
-  gap: 10px;
-  width: max-content;
-  animation: marqueeScroll 40s linear infinite;
-}
-
-.marquee-row--rtl {
-  animation-direction: reverse;
-}
-
-.marquee-row img {
-  height: 72px;
-  width: 120px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--bento-border);
-}
-
-@keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
+@keyframes marq {
   to {
     transform: translateX(-50%);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-row {
-    animation: none;
+@keyframes pt {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes sweep {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
   }
 }
 
-.projects-card__scrim {
+.hero {
+  text-align: center;
+  padding-top: 36px;
+  padding-bottom: 40px;
+}
+.hero__coin-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.hero__persp {
+  perspective: 900px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+}
+.coin-wrap {
+  animation: bob 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+.coin {
+  width: 130px;
+  height: 130px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: coinSpin 5s linear infinite;
+}
+.coin > * {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 10, 10, 0.25) 0%,
-    rgba(10, 10, 10, 0.85) 100%
-  );
-}
-
-.projects-card__title {
-  position: relative;
-  z-index: 1;
-  color: var(--bento-text);
-}
-
-// Now card
-.now-what {
-  color: var(--bento-muted);
-  font-size: 0.72rem;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.now-date {
-  color: var(--bento-muted);
-  font-size: 0.78rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.now-dot {
-  width: 7px;
-  height: 7px;
   border-radius: 50%;
-  background: var(--q-negative);
+}
+.coin__edge {
+  background: #7a0a1b;
+  border: 2px solid #4d0612;
+}
+.coin__face {
+  backface-visibility: hidden;
+}
+.coin-shadow {
+  width: 110px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  filter: blur(6px);
+  margin-top: 14px;
+  animation: shadow 4s ease-in-out infinite;
+}
+.hero__title .hw + .hw,
+.hero__title em {
+  margin-left: 0.22em;
+}
+.hero__title {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero__lede {
+  max-width: 660px;
+  margin: 24px auto 0;
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 30px;
 }
 
-.now-text {
-  color: var(--bento-muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin-bottom: 10px;
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid #2a2a36;
+  border-bottom: 1px solid #2a2a36;
+  padding: 16px 0;
+  margin: 8px 0 56px;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marq 34s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+.marquee__item {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  color: var(--body);
+  padding: 0 22px;
+  white-space: nowrap;
+}
+.marquee__item span {
+  color: var(--ac);
 }
 
-// Link cards
-.link-card {
-  min-height: 120px;
+.arq {
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+.arq__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+.arq__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pc {
+  width: 150px;
+  height: 230px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px solid #e5e7eb;
+  box-shadow: 0 10px 24px #0008;
+  padding: 12px 12px 16px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transform: scale(0.94);
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+.pc:hover {
+  border-color: var(--ac);
+}
+.pc.is-on {
+  border-color: var(--ac2);
+  transform: translateY(-12px) scale(1.06);
+  box-shadow:
+    0 0 0 4px var(--ac),
+    0 0 40px #7cc4ff88,
+    0 18px 40px #000a;
+}
+.pc__idx {
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.05;
+}
+.pc__name {
+  flex: 1;
   display: flex;
   align-items: center;
-  padding: 20px;
-  text-decoration: none;
-  color: var(--bento-text);
+  justify-content: center;
+  text-align: center;
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #14141a;
+  padding: 6px 0;
 }
-
-.link-card--skills {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(96, 165, 250, 0.12) 0 2px,
-    transparent 2px 12px
-  );
+.pc__tag {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: #4b5563;
+  margin-bottom: 6px;
 }
-
-.link-card--about {
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.08) 1.5px,
-    transparent 1.5px
-  );
-  background-size: 18px 18px;
+.pc__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: #fff;
+  transition: background 0.3s;
 }
-
-// Metrics
-.metrics-card {
+.pc.is-on .pc__bar {
+  background: var(--ac2);
+}
+.arq__ptr {
+  height: 30px;
   display: flex;
-  align-items: center;
-}
-
-.metrics-row {
-  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   width: 100%;
-  justify-content: space-around;
-  gap: 12px;
-  flex-wrap: wrap;
+  transition: opacity 0.3s;
+}
+.ptr {
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 16px solid var(--ac);
+  animation: pt 1.2s ease-in-out infinite;
 }
 
-.metric {
-  text-align: center;
+.panel {
+  position: relative;
+  background: #0e0e15;
+  border: 1px solid var(--ac);
+  border-radius: 20px;
+  padding: 36px 30px 30px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #7cc4ff33,
+    0 24px 60px #000a;
 }
-
-.metric-value {
-  color: var(--q-accent);
+.psweep {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 5px;
+  background: var(--ac);
+  animation: sweep 0.7s ease-out both;
 }
-
-.metric-label {
-  color: var(--bento-muted);
-  font-size: 0.78rem;
-  margin-top: 2px;
-}
-
-// Footer card
-.footer-card {
-  text-align: center;
-  color: var(--bento-muted);
-  font-size: 0.78rem;
+.pcont {
   display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+  animation: fade 0.5s ease-out both;
+}
+.panel__card {
+  width: 56px;
+  height: 78px;
+  background: #fff;
+  border-radius: 10px;
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 64px;
+  flex: none;
+  box-shadow: 0 8px 20px #000a;
+}
+.panel__txt {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.panel__eyebrow {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--ac);
+}
+.panel__title {
+  font-family: var(--f-serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 4px;
+}
+.panel__desc {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--body);
+  margin: 8px 0 0;
+}
+.panel__items {
+  flex: 1 1 280px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.footer-line {
-  display: inline-flex;
+.log-sec {
+  display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 48px;
+}
+.log-sec__head {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.log-sec__list {
+  flex: 1 1 460px;
+  min-width: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.log {
+  display: flex;
+  gap: 18px;
+  padding: 0 0 30px;
+}
+.log__rail {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  flex: none;
+}
+.log__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.log__line {
+  flex: 1;
+  width: 2px;
+  background: #3d3d50;
+  margin-top: 6px;
+}
+.log__tag {
+  font-weight: 500;
+}
+.log__msg {
+  color: #fff;
+  font-size: 17px;
+  margin-top: 4px;
+}
+.log__sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.more {
+  margin-top: 28px;
+}
+.about-t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+.about-t__img {
+  flex: 0 1 300px;
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 18px;
+  border: 1px solid #3d3d50;
+  box-shadow: 10px 10px 0 var(--ac2);
+}
+.about-t__txt {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.about-t__txt .lede {
+  margin: 0 0 24px;
 }
 </style>

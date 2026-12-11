@@ -1,0 +1,28 @@
+<template>
+  <main class="wrap">
+    <div class="chead">
+      <div class="eyebrow fd">CONTACTO</div>
+      <h1 class="h1-lg fd" style="animation-delay: 0.1s">
+        Hablemos de tu <em>proyecto.</em>
+      </h1>
+    </div>
+    <ContactSection />
+  </main>
+</template>
+
+<script setup lang="ts">
+import ContactSection from "@/components/ContactSection.vue";
+import { usePageMeta } from "@/composables/seo";
+
+usePageMeta(
+  "Contacto",
+  "Cuéntame qué quieres construir. Respondo en menos de 24 horas con un plan claro.",
+  "/contact"
+);
+</script>
+
+<style scoped>
+.chead {
+  padding: 36px 0 8px;
+}
+</style>
