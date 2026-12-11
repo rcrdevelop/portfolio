@@ -1,7 +1,11 @@
 {
   "hosting": {
     "public": "dist/spa",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "rewrites": [
       {
         "source": "/api/contact",
@@ -69,13 +73,18 @@
           }
         ]
       }
-    ]
+    ],
+    "trailingSlash": false
   },
   "functions": [
     {
       "source": "functions",
       "codebase": "default",
-      "ignore": ["node_modules", ".git", "firebase-debug.log"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log"
+      ]
     }
   ]
 }
