@@ -44,7 +44,8 @@ export const projects: Project[] = [
       "Dashboard en tiempo real para análisis de juego de poker con estadísticas avanzadas y reproductor de manos.",
     features: ["Real-time", "Analytics", "Data Visualization", "Desktop App"],
     url: "https://hud-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-poker-hud"
+    repo: "https://github.com/rcrdevelop/rcr-poker-hud",
+    shot: "/images/projects/live-hud.webp"
   },
   {
     id: 2,
@@ -55,7 +56,8 @@ export const projects: Project[] = [
       "Plataforma para gestión de propiedades con firma digital de contratos integrada.",
     features: ["CRUD", "DocuSign", "PDF Generation", "Email Automation"],
     url: "https://real-state-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-real-estate"
+    repo: "https://github.com/rcrdevelop/rcr-real-estate",
+    shot: "/images/projects/live-real-estate.webp"
   },
   {
     id: 3,
@@ -71,7 +73,8 @@ export const projects: Project[] = [
       "SEO Optimized"
     ],
     url: "https://headless-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-shopify-headless"
+    repo: "https://github.com/rcrdevelop/rcr-shopify-headless",
+    shot: "/images/projects/live-headless.webp"
   },
   {
     id: 4,
@@ -87,7 +90,8 @@ export const projects: Project[] = [
       "Billing"
     ],
     url: "https://rcr-phone.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-telephony"
+    repo: "https://github.com/rcrdevelop/rcr-telephony",
+    shot: "/images/projects/live-phone.webp"
   },
   {
     id: 5,
@@ -103,7 +107,8 @@ export const projects: Project[] = [
       "Responsive"
     ],
     url: "https://migo-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-migo-kids"
+    repo: "https://github.com/rcrdevelop/rcr-migo-kids",
+    shot: "/images/projects/live-migo.webp"
   },
   {
     id: 6,
@@ -114,7 +119,8 @@ export const projects: Project[] = [
       "Plataforma de búsqueda y reserva de vuelos con sistema de paginación avanzado.",
     features: ["Flight Search", "Booking System", "Pagination", "Filters"],
     url: "https://skybook-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-airline-booking"
+    repo: "https://github.com/rcrdevelop/rcr-airline-booking",
+    shot: "/images/projects/live-skybook.webp"
   },
   {
     id: 7,
@@ -124,7 +130,8 @@ export const projects: Project[] = [
     description: "Plataforma de búsqueda con respuestas tipo YouTube.",
     features: ["Search Engine", "Video Player", "Recommendations", "Comments"],
     url: "https://video-hub-rcr.web.app",
-    repo: "https://github.com/rcrdevelop/rcr-video-hub"
+    repo: "https://github.com/rcrdevelop/rcr-video-hub",
+    shot: "/images/projects/live-video.webp"
   }
 ];
 

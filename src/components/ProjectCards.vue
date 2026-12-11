@@ -8,7 +8,10 @@
       class="tile feat"
       :aria-label="`Visitar ${featured.name}`"
     >
-      <div class="feat__art" aria-hidden="true">OVS</div>
+      <div class="feat__art" aria-hidden="true">
+        <img v-if="featured.shot" :src="featured.shot" alt="" loading="lazy" />
+        <template v-else>OVS</template>
+      </div>
       <div class="feat__body">
         <span class="feat__badge">SaaS PROPIO · DESTACADO</span>
         <h3 class="feat__title">{{ featured.name }}</h3>
@@ -25,8 +28,14 @@
 
     <div class="pgrid">
       <article v-for="(p, i) in rest" :key="p.id" class="tile pcard">
-        <div class="pcard__art" :class="{ alt: i % 2 }" aria-hidden="true">
-          {{ initials(p.name) }}
+        <div class="pcard__art" :class="{ alt: i % 2 }">
+          <img
+            v-if="p.shot"
+            :src="p.shot"
+            :alt="`Portada de ${p.name}`"
+            loading="lazy"
+          />
+          <template v-else>{{ initials(p.name) }}</template>
         </div>
         <div class="pcard__body">
           <div class="pcard__cat">{{ p.category.toUpperCase() }}</div>
@@ -82,7 +91,16 @@ const host = (u: string) => new URL(u).host;
   margin-bottom: 20px;
   color: var(--body);
 }
+.feat__art img,
+.pcard__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
 .feat__art {
+  overflow: hidden;
   flex: 1 1 340px;
   min-height: 260px;
   background: linear-gradient(135deg, var(--ac2), #0b1a44 70%);
@@ -154,7 +172,8 @@ const host = (u: string) => new URL(u).host;
   overflow: hidden;
 }
 .pcard__art {
-  height: 110px;
+  height: 170px;
+  overflow: hidden;
   background: linear-gradient(135deg, #1b3a94, #0d0d10);
   display: flex;
   align-items: center;
