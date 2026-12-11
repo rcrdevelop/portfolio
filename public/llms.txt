@@ -1,0 +1,22 @@
+# RCR Develop — Ricardo Contreras
+
+> Desarrollador fullstack freelance de Venezuela (GMT-4), +6 años de experiencia, fuerte en backend. Aplicaciones web y móviles con Vue, Quasar, Firebase y .NET.
+
+## Páginas
+- [Inicio](https://rcrdevelop.dev/): servicios, arquitectura y proyectos destacados
+- [Proyectos](https://rcrdevelop.dev/projects): todos los proyectos con stack y enlaces
+- [Sobre mí](https://rcrdevelop.dev/about): trayectoria, motivaciones y modalidades de trabajo
+- [Blog](https://rcrdevelop.dev/blog): artículos técnicos (pasarelas de pago, Cloud Run, Vue 3 + Quasar, trading y arquitectura)
+- [Contacto](https://rcrdevelop.dev/contact): formulario de contacto
+
+## Stack
+Vue 3, Quasar, TypeScript, Node.js, .NET / C#, Firebase, Google Cloud Run, Shopify, Resend.
+
+## Contacto
+- Email: contact@rcrdevelop.dev
+- GitHub: https://github.com/rcrdevelop
+- LinkedIn: https://www.linkedin.com/in/rcrdevelop
+
+## Legal
+- [Privacidad](https://rcrdevelop.dev/privacy)
+- [Términos](https://rcrdevelop.dev/terms)

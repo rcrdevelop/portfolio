@@ -19,7 +19,9 @@
         </div>
       </div>
       <img
-        :src="SITE.photo2"
+        :src="photoSrc('ricardo-2')"
+        :srcset="photoSrcset('ricardo-2')"
+        sizes="(max-width: 600px) 90vw, 380px"
         alt="Ricardo Contreras con lentes de sol frente al mar"
         class="ahero__img fd"
         width="380"
@@ -55,7 +57,9 @@
 
     <section class="wrap section rv amove">
       <img
-        :src="SITE.photo3"
+        :src="photoSrc('ricardo-3')"
+        :srcset="photoSrcset('ricardo-3')"
+        sizes="(max-width: 600px) 90vw, 380px"
         alt="Ricardo Contreras abrazando a su hijo"
         class="amove__img"
         width="380"
@@ -96,16 +100,26 @@
         <button
           v-for="(m, i) in modes"
           :key="m.name"
+          :id="`tab-${i}`"
           class="btn btn--ghost"
           role="tab"
           :aria-selected="i === tab"
+          :aria-controls="`tabpanel-${i}`"
+          :tabindex="i === tab ? 0 : -1"
           type="button"
           @click="tab = i"
+          @keydown="onTabKey($event, i)"
         >
           {{ m.name }}
         </button>
       </div>
-      <div :key="tab" class="mode" role="tabpanel">
+      <div
+        :id="`tabpanel-${tab}`"
+        :key="tab"
+        class="mode"
+        role="tabpanel"
+        :aria-labelledby="`tab-${tab}`"
+      >
         <div class="mode__l">
           <div class="mode__t fd">{{ mode.t }}</div>
           <div class="mode__d fd">{{ mode.d }}</div>
@@ -153,10 +167,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import CtaBand from "@/components/CtaBand.vue";
 import { usePageMeta } from "@/composables/seo";
-import { SITE } from "@/config/site";
+import { photoSrc, photoSrcset } from "@/config/site";
 
 usePageMeta(
   "Sobre mí",
@@ -189,6 +203,23 @@ const modes = [
   }
 ];
 const tab = ref(0);
+function onTabKey(e: KeyboardEvent, i: number) {
+  const n = modes.length;
+  const next =
+    e.key === "ArrowRight"
+      ? (i + 1) % n
+      : e.key === "ArrowLeft"
+        ? (i - 1 + n) % n
+        : e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? n - 1
+            : -1;
+  if (next < 0) return;
+  e.preventDefault();
+  tab.value = next;
+  void nextTick(() => document.getElementById(`tab-${next}`)?.focus());
+}
 const mode = computed(() => modes[tab.value]!);
 
 const pillars = [

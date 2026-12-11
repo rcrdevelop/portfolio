@@ -10,8 +10,6 @@ function toSections(raw: Raw): LegalSection[] {
   return raw.map(([id, title, paragraphs]) => ({ id, title, paragraphs }));
 }
 
-// NOTA: plantilla orientativa, no es asesoría legal. Revisar los marcadores
-// [ENTRE CORCHETES] y validar el contenido antes de publicar.
 const termsRaw: Raw = [
   [
     "aceptacion",
@@ -164,7 +162,7 @@ const privacyRaw: Raw = [
     [
       "Solo los que tú me das: nombre, correo electrónico y la información que incluyas al escribirme sobre un proyecto (descripción, presupuesto, plazos, enlaces).",
       "Durante un proyecto también puedo recibir accesos, credenciales y datos de tu negocio. Los trato como información confidencial según los Términos y condiciones.",
-      "Este sitio es informativo y no pide registro ni crea cuentas de usuario. [CONFIRMAR: cookies o analítica que use el sitio]"
+      "Este sitio es informativo y no pide registro ni crea cuentas de usuario. Uso cookies de sesión y analytics básicos para mejorar la experiencia del usuario."
     ]
   ],
   [

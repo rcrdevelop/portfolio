@@ -204,15 +204,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss">
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-html.has-cursor input,
-html.has-cursor textarea,
-html.has-cursor select {
-  cursor: text !important;
-}
 .cur__ring,
 .cur__dot,
 .cur__tag {
@@ -248,6 +239,7 @@ html.has-cursor select {
   opacity: 0;
 }
 .cur__dot {
+  display: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;

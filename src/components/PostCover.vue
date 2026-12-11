@@ -7,16 +7,16 @@
     :aria-label="`Ilustración: ${label}`"
   >
     <defs>
-      <linearGradient id="pcv-bg" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient :id="`${uid}-bg`" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#1b3a94" />
         <stop offset="1" stop-color="#0d0d10" />
       </linearGradient>
-      <linearGradient id="pcv-red" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient :id="`${uid}-red`" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#c8102e" />
         <stop offset="1" stop-color="#7a0a1b" />
       </linearGradient>
       <marker
-        id="pcv-ar"
+        :id="`${uid}-ar`"
         markerWidth="8"
         markerHeight="8"
         refX="6"
@@ -26,7 +26,7 @@
         <path d="M0 0 L8 4 L0 8 z" fill="#7cc4ff" />
       </marker>
     </defs>
-    <rect width="640" height="280" fill="url(#pcv-bg)" />
+    <rect width="640" height="280" :fill="`url(#${uid}-bg)`" />
     <g opacity=".12" stroke="#fff">
       <path v-for="x in 12" :key="`v${x}`" :d="`M${x * 56} 0V280`" />
       <path v-for="y in 5" :key="`h${y}`" :d="`M0 ${y * 56}H640`" />
@@ -47,7 +47,7 @@
           width="130"
           height="90"
           rx="14"
-          fill="url(#pcv-red)"
+          :fill="`url(#${uid}-red)`"
         />
       </g>
       <g
@@ -65,20 +65,20 @@
         d="M182 125H252"
         stroke="#7cc4ff"
         stroke-width="3"
-        marker-end="url(#pcv-ar)"
+        :marker-end="`url(#${uid}-ar)`"
       />
       <path
         d="M387 125H457"
         stroke="#7cc4ff"
         stroke-width="3"
-        marker-end="url(#pcv-ar)"
+        :marker-end="`url(#${uid}-ar)`"
       />
       <path
         d="M525 190 Q525 245 320 245 Q320 245 322 190"
         stroke="#7cc4ff"
         stroke-width="3"
         stroke-dasharray="7 7"
-        marker-end="url(#pcv-ar)"
+        :marker-end="`url(#${uid}-ar)`"
       />
       <text
         x="420"
@@ -139,7 +139,7 @@
         stroke="#7cc4ff"
         stroke-width="4"
         stroke-dasharray="2 10"
-        marker-end="url(#pcv-ar)"
+        :marker-end="`url(#${uid}-ar)`"
       />
       <g transform="translate(395 70)">
         <path
@@ -343,7 +343,7 @@
         d="M280 140H350"
         stroke="#7cc4ff"
         stroke-width="3"
-        marker-end="url(#pcv-ar)"
+        :marker-end="`url(#${uid}-ar)`"
       />
       <g transform="translate(365 60)">
         <rect
@@ -456,7 +456,10 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from "vue";
+
 defineProps<{ slug: string; label: string }>();
+const uid = `pcv${useId()}`;
 </script>
 
 <style scoped>

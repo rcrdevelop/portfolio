@@ -5,8 +5,6 @@ export const SITE = {
   email: "contact@rcrdevelop.dev",
   location: { city: "Venezuela", tz: "GMT-4" },
   photo: "/images/ricardo.jpg",
-  photo2: "/images/ricardo-2.jpg",
-  photo3: "/images/ricardo-3.jpg",
   social: {
     github: "https://github.com/rcrdevelop",
     linkedin: "https://www.linkedin.com/in/rcrdevelop"
@@ -22,3 +20,9 @@ export const NAV = [
   { label: "Sobre mí", to: "/about" },
   { label: "Blog", to: "/blog" }
 ] as const;
+
+/** WebP responsive: /images/<base>-{160,480,960}.webp */
+export const photoSrc = (base: string, w: 160 | 480 | 960 = 960) =>
+  `/images/${base}-${w}.webp`;
+export const photoSrcset = (base: string) =>
+  `${photoSrc(base, 480)} 480w, ${photoSrc(base, 960)} 960w`;

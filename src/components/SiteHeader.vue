@@ -2,7 +2,7 @@
   <header class="hdr wrap">
     <router-link to="/" class="hdr__brand" aria-label="rcrdevelop — inicio">
       <RcrLogo :size="42" />
-      <span class="serif hdr__name">rcr<span>develop</span></span>
+      <span class="hdr__name">RCR<span>develop</span></span>
     </router-link>
 
     <button
@@ -11,6 +11,7 @@
       :aria-expanded="open"
       aria-controls="main-nav"
       @click="open = !open"
+      ref="toggleEl"
     >
       <span class="sr-only">Menú</span>
       <q-icon :name="open ? 'close' : 'menu'" size="28px" />
@@ -33,12 +34,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import RcrLogo from "@/components/RcrLogo.vue";
 import { NAV } from "@/config/site";
 
 const open = ref(false);
+const toggleEl = ref<HTMLButtonElement | null>(null);
+function onKey(e: KeyboardEvent) {
+  if (e.key === "Escape" && open.value) {
+    open.value = false;
+    toggleEl.value?.focus();
+  }
+}
+onMounted(() => document.addEventListener("keydown", onKey));
+onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
 const route = useRoute();
 watch(
   () => route.fullPath,
@@ -64,8 +74,10 @@ watch(
   gap: 12px;
 }
 .hdr__name {
-  font-weight: 900;
-  font-size: 22px;
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 24px;
   color: #fff;
 }
 .hdr__name span {

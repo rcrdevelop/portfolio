@@ -16,7 +16,7 @@
         <span class="feat__badge">SaaS PROPIO · DESTACADO</span>
         <h3 class="feat__title">{{ featured.name }}</h3>
         <p class="feat__desc">{{ featured.description }}</p>
-        <div class="feat__stack">{{ featured.stack }}</div>
+        <div class="feat__stack" lang="en">{{ featured.stack }}</div>
         <div class="feat__tags">
           <span v-for="f in featured.features" :key="f" class="chip">{{
             f
@@ -35,13 +35,13 @@
             :alt="`Portada de ${p.name}`"
             loading="lazy"
           />
-          <template v-else>{{ initials(p.name) }}</template>
+          <span v-else aria-hidden="true">{{ initials(p.name) }}</span>
         </div>
         <div class="pcard__body">
           <div class="pcard__cat">{{ p.category.toUpperCase() }}</div>
           <h3 class="pcard__name">{{ p.name }}</h3>
           <p class="pcard__desc">{{ p.description }}</p>
-          <div class="pcard__stack">{{ p.stack }}</div>
+          <div class="pcard__stack" lang="en">{{ p.stack }}</div>
           <div v-if="detailed" class="pcard__tags">
             <span v-for="f in p.features" :key="f" class="chip chip--sm">{{
               f
@@ -233,6 +233,9 @@ const host = (u: string) => new URL(u).host;
   font-size: 14px;
 }
 .pcard__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ac);
 }
 </style>

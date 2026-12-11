@@ -18,15 +18,17 @@
     <meta property="og:url" content="https://rcrdevelop.dev/" />
     <meta
       property="og:image"
-      content="https://rcrdevelop.dev/images/hero/home-hero.webp"
+      content="https://rcrdevelop.dev/images/hero/og-image.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<%= productName %>" />
     <meta name="twitter:description" content="<%= productDescription %>" />
     <meta
       name="twitter:image"
-      content="https://rcrdevelop.dev/images/hero/home-hero.webp"
+      content="https://rcrdevelop.dev/images/hero/og-image.jpg"
     />
     <meta
       name="viewport"
@@ -38,54 +40,22 @@
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https://commondatastorage.googleapis.com; connect-src 'self' ws://localhost:*; worker-src 'self' blob:;"
     />
     <% } %>
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="128x128"
-      href="icons/favicon-128x128.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="icons/favicon-96x96.png"
-    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
       type="image/png"
       sizes="32x32"
-      href="icons/favicon-32x32.png"
+      href="/icons/favicon-32x32.png"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="16x16"
-      href="icons/favicon-16x16.png"
+      href="/icons/favicon-16x16.png"
     />
-    <link rel="icon" type="image/ico" href="favicon.ico" />
-
-    <% if (ctx.prod) { %>
-    <link
-      rel="preload"
-      as="image"
-      href="/images/hero/home-hero.webp"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/assets/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ-D-x-0Q06.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/assets/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA-ccAYIvAh.woff2"
-      crossorigin
-    />
-    <% } %>
+    <link rel="icon" sizes="any" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <!-- quasar:entry-point -->

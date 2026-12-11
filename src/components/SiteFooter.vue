@@ -42,6 +42,9 @@ const year = new Date().getFullYear();
 }
 .ftr__links a {
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .ftr__links a:hover {
   color: #fff;

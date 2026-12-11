@@ -11,7 +11,7 @@
         <p class="lede fd" style="animation-delay: 0.2s">{{ post.excerpt }}</p>
         <div class="phd__by fd" style="animation-delay: 0.3s">
           <img
-            :src="SITE.photo"
+            :src="photoSrc('ricardo', 160)"
             alt=""
             class="phd__av"
             width="48"
@@ -98,8 +98,8 @@
 
           <div class="pauthor">
             <img
-              :src="SITE.photo"
-              alt="Ricardo Contreras"
+              :src="photoSrc('ricardo', 160)"
+              alt=""
               width="84"
               height="84"
             />
@@ -144,8 +144,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import PostCover from "@/components/PostCover.vue";
 import CtaBand from "@/components/CtaBand.vue";
-import { usePageMeta } from "@/composables/seo";
-import { SITE } from "@/config/site";
+import { OG_IMAGE, isoDate, personLd, usePageMeta } from "@/composables/seo";
+import { SITE, photoSrc } from "@/config/site";
 import { findPost, visiblePosts } from "@/data/blog";
 
 const route = useRoute();
@@ -158,7 +158,47 @@ if (!post) {
 }
 
 usePageMeta(post?.title ?? "Blog", post?.excerpt ?? "", `/blog/${slug}`, {
-  noindex: !post?.published
+  noindex: !post?.published,
+  type: "article",
+  published: post ? isoDate(post.date) : undefined,
+  jsonLd: post
+    ? [
+        {
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: isoDate(post.date),
+          inLanguage: "es",
+          image: OG_IMAGE,
+          keywords: post.tags.join(", "),
+          mainEntityOfPage: `${SITE.url}/blog/${slug}`,
+          author: { ...personLd }
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Inicio",
+              item: SITE.url
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Blog",
+              item: `${SITE.url}/blog`
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: post.title,
+              item: `${SITE.url}/blog/${slug}`
+            }
+          ]
+        }
+      ]
+    : undefined
 });
 
 const headings = computed(() =>
@@ -275,6 +315,9 @@ async function copy(code: string, i: number) {
   color: var(--muted);
 }
 .phd__crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ac);
 }
 .phd__by {
@@ -419,7 +462,7 @@ async function copy(code: string, i: number) {
   color: var(--ac);
   font: inherit;
   cursor: pointer;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 10px;
 }
 .pcode pre {

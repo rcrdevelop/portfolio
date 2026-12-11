@@ -1,8 +1,11 @@
 <template>
   <form class="cf" novalidate @submit.prevent="submit">
+    <p class="cf__req"><span aria-hidden="true">*</span> Campo obligatorio</p>
     <div class="cf__row">
       <div class="field">
-        <label for="cf-name">NOMBRE</label>
+        <label for="cf-name"
+          >NOMBRE <span aria-hidden="true" class="req">*</span></label
+        >
         <input
           id="cf-name"
           v-model.trim="form.name"
@@ -18,7 +21,9 @@
         }}</span>
       </div>
       <div class="field">
-        <label for="cf-email">CORREO</label>
+        <label for="cf-email"
+          >CORREO <span aria-hidden="true" class="req">*</span></label
+        >
         <input
           id="cf-email"
           v-model.trim="form.email"
@@ -45,7 +50,9 @@
     </div>
 
     <div class="field">
-      <label for="cf-msg">MENSAJE</label>
+      <label for="cf-msg"
+        >MENSAJE <span aria-hidden="true" class="req">*</span></label
+      >
       <textarea
         id="cf-msg"
         v-model.trim="form.message"
@@ -77,6 +84,8 @@
         v-model="form.consent"
         type="checkbox"
         :aria-invalid="!!errors.consent"
+        :aria-describedby="errors.consent ? 'cf-consent-err' : undefined"
+        aria-required="true"
       />
       <label for="cf-consent">
         He leído la
@@ -84,7 +93,9 @@
         que use estos datos para responderte.
       </label>
     </div>
-    <span v-if="errors.consent" class="field__err">{{ errors.consent }}</span>
+    <span v-if="errors.consent" id="cf-consent-err" class="field__err">{{
+      errors.consent
+    }}</span>
 
     <div class="cf__actions">
       <button
@@ -110,7 +121,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from "vue";
+import { nextTick, reactive, ref } from "vue";
 import { SITE } from "@/config/site";
 
 const form = reactive({
@@ -137,7 +148,16 @@ function validate(): boolean {
   errors.consent = form.consent
     ? ""
     : "Necesito tu consentimiento para responderte.";
-  return !errors.name && !errors.email && !errors.message && !errors.consent;
+  const first = (
+    [
+      ["name", "cf-name"],
+      ["email", "cf-email"],
+      ["message", "cf-msg"],
+      ["consent", "cf-consent"]
+    ] as const
+  ).find(([k]) => errors[k]);
+  if (first) void nextTick(() => document.getElementById(first[1])?.focus());
+  return !first;
 }
 
 async function submit() {
@@ -176,6 +196,14 @@ async function submit() {
 </script>
 
 <style scoped lang="scss">
+.cf__req {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.req {
+  color: var(--ac);
+}
 .cf {
   display: flex;
   flex-direction: column;

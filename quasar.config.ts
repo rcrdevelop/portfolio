@@ -3,7 +3,7 @@
 
 import { defineConfig } from "#q-app";
 
-export default defineConfig(ctx => {
+export default defineConfig(() => {
   return {
     // https://v2.quasar.dev/quasar-cli-vite/prefetch-feature
     // preFetch: true,
@@ -11,7 +11,7 @@ export default defineConfig(ctx => {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
-    boot: ["i18n"],
+    boot: [],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
     css: ["app.scss"],
@@ -24,8 +24,6 @@ export default defineConfig(ctx => {
       // 'eva-icons',
       // 'themify',
       // 'line-awesome',
-
-      "roboto-font", // optional, you are not bound to it
       "material-icons" // optional, you are not bound to it
     ],
 
@@ -62,24 +60,7 @@ export default defineConfig(ctx => {
       // https://v2.quasar.dev/quasar-cli-vite/handling-vite#jsx-tsx
       // vueJsx: true,
 
-      vitePlugins: [
-        [
-          "@intlify/unplugin-vue-i18n/vite",
-          {
-            // if you want to use Vue I18n Legacy API, you need to set `compositionOnly: false`
-            // compositionOnly: false,
-
-            // if you want to use named tokens in your Vue I18n messages, such as 'Hello {name}',
-            // you need to set `runtimeOnly: false`
-            // runtimeOnly: false,
-
-            ssr: ctx.mode.ssr || ctx.mode.ssg,
-
-            // you need to set i18n resource including paths !
-            include: [ctx.appPaths.resolve.app("src/i18n")]
-          }
-        ]
-      ]
+      vitePlugins: []
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#devserver
@@ -113,7 +94,7 @@ export default defineConfig(ctx => {
       // (like functional components as one of the examples),
       // you can manually specify Quasar components/directives to be available everywhere:
       //
-      components: ["QParallax"],
+      components: [],
       // directives: [],
 
       // Quasar plugins

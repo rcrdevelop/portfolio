@@ -61,12 +61,28 @@
     </section>
 
     <!-- Marquee -->
-    <div class="marquee" aria-label="Tecnologías">
+    <div class="marquee" :class="{ 'is-paused': paused }">
       <div class="marquee__track">
-        <span v-for="(m, i) in marquee" :key="i" class="marquee__item">
-          <span aria-hidden="true">◆</span> {{ m }}
-        </span>
+        <ul class="marquee__list" aria-label="Tecnologías">
+          <li v-for="m in tech" :key="m" class="marquee__item">
+            <span aria-hidden="true">◆</span> {{ m }}
+          </li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li v-for="m in tech" :key="m" class="marquee__item">
+            <span>◆</span> {{ m }}
+          </li>
+        </ul>
       </div>
+      <button
+        type="button"
+        class="marquee__pause"
+        :aria-pressed="paused"
+        :aria-label="paused ? 'Reanudar animación' : 'Pausar animación'"
+        @click="paused = !paused"
+      >
+        <span aria-hidden="true">{{ paused ? "▶" : "❚❚" }}</span>
+      </button>
     </div>
 
     <!-- Arquitectura -->
@@ -79,6 +95,7 @@
               class="pc"
               :class="{ 'is-on': i === sel }"
               :aria-pressed="i === sel"
+              aria-controls="arq-panel"
               :aria-label="`${n.name}: ver detalle`"
               @click="sel = i"
             >
@@ -94,7 +111,7 @@
             ></div>
           </div>
         </div>
-        <div class="panel" aria-live="polite">
+        <div id="arq-panel" class="panel" aria-live="polite">
           <div :key="sel" class="psweep"></div>
           <div :key="`c${sel}`" class="pcont">
             <div
@@ -213,7 +230,9 @@
     <!-- Sobre mí (teaser) -->
     <section class="wrap section rv about-t">
       <img
-        :src="SITE.photo"
+        :src="photoSrc('ricardo')"
+        :srcset="photoSrcset('ricardo')"
+        sizes="(max-width: 600px) 80vw, 300px"
         alt="Ricardo Contreras"
         class="about-t__img"
         width="300"
@@ -241,14 +260,40 @@ import { computed, ref } from "vue";
 import ContactSection from "@/components/ContactSection.vue";
 import ProjectCards from "@/components/ProjectCards.vue";
 import RcrLogo from "@/components/RcrLogo.vue";
-import { usePageMeta } from "@/composables/seo";
-import { SITE } from "@/config/site";
+import { personLd, usePageMeta } from "@/composables/seo";
+import { photoSrc, photoSrcset, SITE } from "@/config/site";
 import { projects } from "@/data/projects";
 
 usePageMeta(
   "Desarrollador fullstack freelance",
   "Ricardo Contreras — desarrollador fullstack freelance con 6+ años de experiencia. Backend sólido, integraciones de pagos y telefonía, y despliegue en la nube.",
-  "/"
+  "/",
+  {
+    jsonLd: [
+      personLd,
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: SITE.url,
+        name: "RCR Develop",
+        inLanguage: "es",
+        publisher: { "@id": `${SITE.url}/#person` }
+      },
+      {
+        "@type": "ProfessionalService",
+        name: "RCR Develop",
+        url: SITE.url,
+        provider: { "@id": `${SITE.url}/#person` },
+        areaServed: "Worldwide",
+        serviceType: [
+          "Desarrollo web fullstack",
+          "APIs y backend",
+          "Integración de pasarelas de pago",
+          "Aplicaciones móviles"
+        ]
+      }
+    ]
+  }
 );
 
 const nodes = [
@@ -336,7 +381,7 @@ const tech = [
   "Git",
   "Vite"
 ];
-const marquee = [...tech, ...tech];
+const paused = ref(false);
 
 const log = [
   {
@@ -503,6 +548,7 @@ const services = [
 }
 
 .marquee {
+  position: relative;
   overflow: hidden;
   border-top: 1px solid #2a2a36;
   border-bottom: 1px solid #2a2a36;
@@ -515,8 +561,34 @@ const services = [
   width: max-content;
   animation: marq 34s linear infinite;
 }
-.marquee:hover .marquee__track {
+.marquee:hover .marquee__track,
+.marquee.is-paused .marquee__track {
   animation-play-state: paused;
+}
+.marquee__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee__pause {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid #2a2a36;
+  background: #0a0a0a;
+  color: var(--ac);
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 2;
+}
+.marquee__pause:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
 }
 .marquee__item {
   font-family: var(--f-mono);
