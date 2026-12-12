@@ -3,8 +3,8 @@
     :width="size"
     :height="size"
     viewBox="0 0 120 120"
-    role="img"
-    aria-label="Logo RCR Develop"
+    aria-hidden="true"
+    focusable="false"
   >
     <circle cx="60" cy="60" r="56" fill="#C8102E" />
     <circle

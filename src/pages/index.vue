@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main id="main">
     <!-- Hero -->
     <section class="wrap hero">
       <div class="hero__coin-stage">
@@ -87,6 +87,7 @@
 
     <!-- Arquitectura -->
     <section id="arq" class="wrap arq rv" aria-label="Capas de la arquitectura">
+      <h2 class="sr-only">Capas de la arquitectura</h2>
       <div class="arq__desk">
         <div class="arq__cards">
           <div v-for="(n, i) in nodes" :key="n.name" class="arq__slot">
@@ -96,7 +97,6 @@
               :class="{ 'is-on': i === sel }"
               :aria-pressed="i === sel"
               aria-controls="arq-panel"
-              :aria-label="`${n.name}: ver detalle`"
               @click="sel = i"
             >
               <span class="pc__idx suit" :style="{ color: suitColor(n.suit) }"
@@ -104,6 +104,7 @@
               >
               <span class="pc__name">{{ n.name }}</span>
               <span class="pc__tag">{{ n.tag }}</span>
+              <span class="sr-only">: ver detalle</span>
               <span class="pc__bar"></span>
             </button>
             <div class="arq__ptr" :style="{ opacity: i === sel ? 1 : 0 }"

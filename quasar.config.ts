@@ -14,18 +14,10 @@ export default defineConfig(() => {
     boot: [],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
-    css: ["app.scss"],
+    css: ["fonts.scss", "app.scss"],
 
     // https://github.com/quasarframework/quasar/tree/dev/extras
-    extras: [
-      // 'ionicons-v4',
-      // 'mdi-v7',
-      // 'fontawesome-v7',
-      // 'eva-icons',
-      // 'themify',
-      // 'line-awesome',
-      "material-icons" // optional, you are not bound to it
-    ],
+    extras: [],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#build
     build: {
@@ -53,7 +45,10 @@ export default defineConfig(() => {
       // minify: false,
       // distDir
 
-      // extendViteConf (viteConf) {},
+      extendViteConf(viteConf, { isClient }) {
+        if (isClient)
+          viteConf.build = { ...viteConf.build, cssCodeSplit: false };
+      },
       // viteVuePluginOptions: {},
 
       // to write components with JSX/TSX:
@@ -72,6 +67,7 @@ export default defineConfig(() => {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
     framework: {
+      lang: "es",
       config: {
         dark: true,
         brand: {

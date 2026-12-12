@@ -1,5 +1,5 @@
 <template>
-  <main v-if="post">
+  <main id="main" v-if="post">
     <div class="pbar" aria-hidden="true"><div class="pbar__fill"></div></div>
 
     <div class="wrap">

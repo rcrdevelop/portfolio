@@ -1,5 +1,5 @@
 <template>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <div class="chead">
       <div class="eyebrow fd">CONTACTO</div>
       <h1 class="h1-lg fd" style="animation-delay: 0.1s">
@@ -12,12 +12,22 @@
 
 <script setup lang="ts">
 import ContactSection from "@/components/ContactSection.vue";
-import { usePageMeta } from "@/composables/seo";
+import { usePageMeta, webPageLd } from "@/composables/seo";
 
 usePageMeta(
   "Contacto",
   "Cuéntame qué quieres construir. Respondo en menos de 24 horas con un plan claro.",
-  "/contact"
+  "/contact",
+  {
+    jsonLd: [
+      webPageLd(
+        "ContactPage",
+        "Contacto",
+        "/contact",
+        "Contacto con Ricardo Contreras."
+      )
+    ]
+  }
 );
 </script>
 

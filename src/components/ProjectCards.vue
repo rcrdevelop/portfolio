@@ -6,15 +6,27 @@
       target="_blank"
       rel="noopener"
       class="tile feat"
-      :aria-label="`Visitar ${featured.name}`"
     >
+      <span class="sr-only">Visitar</span>
       <div class="feat__art" aria-hidden="true">
-        <img v-if="featured.shot" :src="featured.shot" alt="" loading="lazy" />
+        <img
+          v-if="featured.shot"
+          :src="featured.shot"
+          :srcset="srcset(featured.shot)"
+          sizes="(max-width: 599px) calc(100vw - 40px), 560px"
+          alt=""
+          width="1200"
+          height="750"
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : undefined"
+        />
         <template v-else>OVS</template>
       </div>
       <div class="feat__body">
         <span class="feat__badge">SaaS PROPIO · DESTACADO</span>
-        <h3 class="feat__title">{{ featured.name }}</h3>
+        <component :is="detailed ? 'h2' : 'h3'" class="feat__title">{{
+          featured.name
+        }}</component>
         <p class="feat__desc">{{ featured.description }}</p>
         <div class="feat__stack" lang="en">{{ featured.stack }}</div>
         <div class="feat__tags">
@@ -32,14 +44,20 @@
           <img
             v-if="p.shot"
             :src="p.shot"
+            :srcset="srcset(p.shot)"
+            sizes="(max-width: 599px) calc(100vw - 40px), 360px"
             :alt="`Portada de ${p.name}`"
+            width="1200"
+            height="750"
             loading="lazy"
           />
           <span v-else aria-hidden="true">{{ initials(p.name) }}</span>
         </div>
         <div class="pcard__body">
           <div class="pcard__cat">{{ p.category.toUpperCase() }}</div>
-          <h3 class="pcard__name">{{ p.name }}</h3>
+          <component :is="detailed ? 'h2' : 'h3'" class="pcard__name">{{
+            p.name
+          }}</component>
           <p class="pcard__desc">{{ p.description }}</p>
           <div class="pcard__stack" lang="en">{{ p.stack }}</div>
           <div v-if="detailed" class="pcard__tags">
@@ -74,7 +92,11 @@
 import { computed } from "vue";
 import { initials, projects } from "@/data/projects";
 
-const props = defineProps<{ detailed?: boolean; limit?: number }>();
+const props = defineProps<{
+  detailed?: boolean;
+  limit?: number;
+  priority?: boolean;
+}>();
 
 const featured = computed(() => projects.find(p => p.featured));
 const rest = computed(() => {
@@ -85,6 +107,8 @@ const rest = computed(() => {
     : r;
 });
 const host = (u: string) => new URL(u).host;
+const srcset = (shot: string) =>
+  `${shot.replace(/\.webp$/, "-400.webp")} 400w, ${shot.replace(/\.webp$/, "-800.webp")} 800w, ${shot} 1200w`;
 </script>
 
 <style scoped lang="scss">

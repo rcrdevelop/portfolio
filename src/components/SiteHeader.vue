@@ -1,6 +1,6 @@
 <template>
   <header class="hdr wrap">
-    <router-link to="/" class="hdr__brand" aria-label="rcrdevelop — inicio">
+    <router-link to="/" class="hdr__brand">
       <RcrLogo :size="42" />
       <span class="hdr__name">RCR<span>develop</span></span>
     </router-link>
@@ -14,7 +14,20 @@
       ref="toggleEl"
     >
       <span class="sr-only">Menú</span>
-      <q-icon :name="open ? 'close' : 'menu'" size="28px" />
+      <svg
+        class="hdr__icon"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path v-if="open" d="M5 5l14 14M19 5L5 19" />
+        <path v-else d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
     </button>
 
     <div id="main-nav" class="hdr__menu" :class="{ 'is-open': open }">

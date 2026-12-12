@@ -124,6 +124,11 @@ body {
 .section {
   padding-bottom: 88px;
 }
+main > section:not(:first-child),
+main > .marquee {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
 .section__head {
   margin-bottom: 32px;
 }
@@ -407,11 +412,9 @@ body {
 @keyframes fade {
   0% {
     transform: translateY(14px);
-    opacity: 0;
   }
   100% {
     transform: none;
-    opacity: 1;
   }
 }
 @keyframes slide {
@@ -426,11 +429,9 @@ body {
 }
 @keyframes rv {
   from {
-    opacity: 0;
     transform: translateY(46px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -443,7 +444,7 @@ body {
   }
 }
 .fd {
-  animation: fade 0.5s both;
+  animation: fade 0.3s both;
 }
 .log {
   animation: slide 0.6s both;

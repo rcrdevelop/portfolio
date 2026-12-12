@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main id="main">
     <div class="wrap lhead">
       <div class="eyebrow fd">LEGAL</div>
       <h1 class="h1-lg fd" style="animation-delay: 0.1s">{{ title }}</h1>

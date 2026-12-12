@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main id="main">
     <section class="wrap ahero">
       <div class="ahero__txt">
         <div class="eyebrow fd">SOBRE MÍ</div>
@@ -26,6 +26,8 @@
         class="ahero__img fd"
         width="380"
         height="475"
+        fetchpriority="high"
+        decoding="async"
       />
     </section>
 
@@ -169,13 +171,24 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
 import CtaBand from "@/components/CtaBand.vue";
-import { usePageMeta } from "@/composables/seo";
+import { personLd, usePageMeta, webPageLd } from "@/composables/seo";
 import { photoSrc, photoSrcset } from "@/config/site";
 
 usePageMeta(
   "Sobre mí",
   "Ricardo Contreras: desarrollador fullstack freelance desde Venezuela. Mi historia, cómo trabajo y las modalidades de colaboración: proyecto cerrado u horas / retainer.",
-  "/about"
+  "/about",
+  {
+    jsonLd: [
+      webPageLd(
+        "AboutPage",
+        "Sobre mí",
+        "/about",
+        "Historia y modalidades de trabajo de Ricardo Contreras."
+      ),
+      personLd
+    ]
+  }
 );
 
 const modes = [

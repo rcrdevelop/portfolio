@@ -36,6 +36,24 @@ export const personLd = {
   sameAs: [SITE.social.github, SITE.social.linkedin]
 };
 
+export function webPageLd(
+  type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "Blog",
+  name: string,
+  path: string,
+  description: string
+): Record<string, unknown> {
+  return {
+    "@type": type,
+    "@id": `${SITE.url}${path}#page`,
+    url: `${SITE.url}${path}`,
+    name,
+    description,
+    inLanguage: "es",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    about: { "@id": `${SITE.url}/#person` }
+  };
+}
+
 export interface PageMetaOptions {
   noindex?: boolean;
   image?: string;

@@ -2,6 +2,8 @@
 
 > Desarrollador fullstack freelance de Venezuela (GMT-4), +6 años de experiencia, fuerte en backend. Aplicaciones web y móviles con Vue, Quasar, Firebase y .NET.
 
+- Contenido completo en un solo archivo: https://rcrdevelop.dev/llms-full.txt
+
 ## Páginas
 - [Inicio](https://rcrdevelop.dev/): servicios, arquitectura y proyectos destacados
 - [Proyectos](https://rcrdevelop.dev/projects): todos los proyectos con stack y enlaces

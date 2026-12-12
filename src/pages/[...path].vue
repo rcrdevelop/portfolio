@@ -1,5 +1,5 @@
 <template>
-  <main class="wrap nf">
+  <main id="main" class="wrap nf">
     <div class="nf__code serif" aria-hidden="true">404</div>
     <h1 class="h1-lg">Esta mano no existe.</h1>
     <p class="lede"

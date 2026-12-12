@@ -1,5 +1,5 @@
 <template>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <div class="bhead">
       <div class="eyebrow fd">BLOG</div>
       <h1 class="h1-lg fd" style="animation-delay: 0.1s"
@@ -61,13 +61,33 @@
 import { computed, ref } from "vue";
 import PostCover from "@/components/PostCover.vue";
 import CtaBand from "@/components/CtaBand.vue";
-import { usePageMeta } from "@/composables/seo";
+import { SITE } from "@/config/site";
+import { usePageMeta, webPageLd } from "@/composables/seo";
 import { categories, visiblePosts } from "@/data/blog";
 
 usePageMeta(
   "Blog",
   "Notas sobre backend, arquitectura, integraciones, cloud y la vida como desarrollador freelance, por Ricardo Contreras.",
-  "/blog"
+  "/blog",
+  {
+    jsonLd: [
+      webPageLd(
+        "Blog",
+        "Blog",
+        "/blog",
+        "Notas sobre backend, arquitectura, integraciones y cloud."
+      ),
+      {
+        "@type": "ItemList",
+        itemListElement: visiblePosts().map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE.url}/blog/${p.slug}`,
+          name: p.title
+        }))
+      }
+    ]
+  }
 );
 
 const cats = ["Todos", ...categories];
