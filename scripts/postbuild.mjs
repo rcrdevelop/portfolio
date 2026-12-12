@@ -1,6 +1,13 @@
 // Post-build (SSG): inlinea el CSS (elimina el recurso que bloquea el render)
 // y precarga las fuentes latin con los nombres hasheados reales.
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+  statSync,
+  mkdirSync
+} from "node:fs";
+import { createHash } from "node:crypto";
 import { PurgeCSS } from "purgecss";
 import { join } from "node:path";
 import { posts } from "../src/data/blog.ts";
@@ -80,6 +87,13 @@ for (const f of walk(DIST)) {
     /<link rel="?stylesheet"?[^>]*href="?\/?assets\/([^">\s]+\.css)"?[^>]*>/g,
     (_, name) => `<style>${css(name)}</style>`
   );
+  // CSP (script-src 'self'): los scripts inline se externalizan a /_q/<hash>.js
+  h = h.replace(/<script id="?qmeta-init"?>([\s\S]*?)<\/script>/, (_, code) => {
+    const name = createHash("sha256").update(code).digest("hex").slice(0, 12);
+    mkdirSync(join(DIST, "_q"), { recursive: true });
+    writeFileSync(join(DIST, "_q", `${name}.js`), code);
+    return `<script id="qmeta-init" src="/_q/${name}.js"></script>`;
+  });
   const pre = fonts
     .map(
       x =>
