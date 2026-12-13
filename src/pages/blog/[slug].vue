@@ -31,8 +31,40 @@
         ><PostCover :slug="post.slug" :label="post.title"
       /></div>
 
+      <!-- Solo móvil: barra con la sección actual mientras se lee. -->
+      <nav
+        v-if="headings.length && showBar"
+        class="mtoc"
+        aria-label="Sección actual"
+        @keydown.esc="menuOpen = false"
+      >
+        <button
+          type="button"
+          class="mtoc__btn"
+          :aria-expanded="menuOpen"
+          @click="menuOpen = !menuOpen"
+        >
+          <span class="mtoc__n mono"
+            >{{ activeIndex + 1 }}/{{ headings.length }}</span
+          >
+          <span class="mtoc__t">{{ headings[activeIndex]?.text }}</span>
+          <span class="mtoc__chev" aria-hidden="true"></span>
+        </button>
+        <div v-if="menuOpen" class="mtoc__list">
+          <a
+            v-for="h in headings"
+            :key="h.id"
+            :href="`#${h.id}`"
+            :class="{ 'is-active': h.id === active }"
+            :aria-current="h.id === active ? 'location' : undefined"
+            @click="menuOpen = false"
+            >{{ h.text }}</a
+          >
+        </div>
+      </nav>
+
       <div class="pbody">
-        <aside class="toc pbody__toc" aria-label="En este artículo">
+        <aside ref="tocEl" class="toc pbody__toc" aria-label="En este artículo">
           <div class="pbody__toc-h mono">EN ESTE ARTÍCULO</div>
           <a
             v-for="h in headings"
@@ -42,7 +74,7 @@
             :aria-current="h.id === active ? 'location' : undefined"
             >{{ h.text }}</a
           >
-          <div class="pbody__toc-h mono" style="margin-top: 28px"
+          <div class="pbody__toc-h pbody__share-h mono" style="margin-top: 28px"
             >COMPARTIR</div
           >
           <div class="pshare">
@@ -234,6 +266,10 @@ async function copyLink() {
   }
 }
 
+const tocEl = ref<HTMLElement | null>(null);
+const showBar = ref(false);
+const menuOpen = ref(false);
+
 // Resalta en el índice la sección que se está leyendo.
 const active = ref("");
 function updateActive() {
@@ -250,7 +286,23 @@ function updateActive() {
     cur = hs[hs.length - 1]!.id;
   }
   active.value = cur;
+
+  // La barra móvil aparece al pasar el índice y se va al terminar el artículo.
+  const toc = tocEl.value;
+  const art = toc?.parentElement?.querySelector(".pbody__art");
+  showBar.value =
+    !!toc &&
+    !!art &&
+    toc.getBoundingClientRect().bottom < 0 &&
+    art.getBoundingClientRect().bottom > 160;
+  if (!showBar.value) menuOpen.value = false;
 }
+const activeIndex = computed(() =>
+  Math.max(
+    0,
+    headings.value.findIndex(h => h.id === active.value)
+  )
+);
 onMounted(() => {
   updateActive();
   window.addEventListener("scroll", updateActive, { passive: true });
@@ -396,9 +448,149 @@ async function copy(code: string, i: number) {
   max-width: 720px;
   min-width: 0;
 }
+.mtoc {
+  display: none;
+}
 @media (max-width: 859px) {
   .pbody__toc {
     position: static;
+    flex: 1 1 100%;
+    counter-reset: toc;
+  }
+
+  // Índice como tarjeta con filas numeradas.
+  .pbody__toc-h:first-child {
+    margin: 0;
+    padding: 16px 16px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    color: var(--ac);
+  }
+  .pbody__toc.toc > a,
+  .mtoc__list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 16px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.4;
+    counter-increment: toc;
+
+    &::before {
+      content: counter(toc, decimal-leading-zero);
+      flex: none;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      color: var(--ac);
+    }
+    &::after {
+      content: "→";
+      margin-left: auto;
+      color: var(--muted);
+    }
+    &.is-active {
+      background: #101a33;
+      color: #fff;
+    }
+  }
+  .pbody__toc.toc > a {
+    background-color: var(--card);
+    border-inline: 1px solid var(--line);
+
+    &.is-active {
+      background-color: #101a33;
+    }
+    &:last-of-type {
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 16px 16px;
+    }
+  }
+
+  // Compartir: los tres botones en una fila.
+  .pbody__share-h {
+    margin-top: 24px !important;
+  }
+  .pshare {
+    display: grid;
+    grid-template-columns: 1.4fr 1.15fr 1fr;
+    gap: 8px;
+  }
+  .pshare .btn {
+    display: inline-flex;
+    border-width: 1px;
+    min-width: 0;
+    padding: 10px 6px;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .pshare .btn::after {
+    display: none;
+  }
+
+  .pbody .ph2 {
+    scroll-margin-top: 72px;
+  }
+
+  .mtoc {
+    display: block;
+    position: fixed;
+    top: 4px;
+    left: 0;
+    right: 0;
+    z-index: 49;
+    counter-reset: toc;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 24px #0008;
+  }
+  .mtoc__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mtoc__n {
+    flex: none;
+    font-size: 12px;
+    color: var(--ac);
+  }
+  .mtoc__t {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .mtoc__chev {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg);
+  }
+  .mtoc__btn[aria-expanded="true"] .mtoc__chev {
+    transform: rotate(225deg);
+  }
+  .mtoc__list {
+    max-height: 70vh;
+    overflow-y: auto;
   }
 }
 

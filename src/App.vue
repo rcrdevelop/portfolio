@@ -5,7 +5,10 @@
   <q-layout view="hHh lpR fFf" class="rcr">
     <q-page-container>
       <SiteHeader />
-      <router-view />
+      <!-- La key remonta la página al pasar de un artículo a otro. -->
+      <router-view v-slot="{ Component, route }">
+        <component :is="Component" :key="route.path" />
+      </router-view>
       <SiteFooter />
     </q-page-container>
   </q-layout>

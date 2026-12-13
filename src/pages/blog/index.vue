@@ -166,4 +166,19 @@ const list = computed(() =>
   color: #b9b3a7;
   margin: 0;
 }
+// Móvil: mismo margen a ambos lados.
+@media (max-width: 599px) {
+  .bfilters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bfilters .btn {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+  .bcard {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
 </style>
