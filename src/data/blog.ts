@@ -656,6 +656,65 @@ export const posts: Post[] = [
     published: true
   },
   {
+    slug: "programar-con-ia-devin-claude-jarvis",
+    title: "Programar con IA: Devin, Claude y mi propio Jarvis",
+    excerpt:
+      "Cómo encajo la IA en el desarrollo sin soltar el criterio, y por qué estoy construyendo mi propio asistente.",
+    category: "Proyectos",
+    readMin: 4,
+    tags: ["ia", "claude", "devin"],
+    blocks: [
+      {
+        type: "lead",
+        text: "La IA ya forma parte de mi forma de trabajar: uso Devin y Claude, y además estoy desarrollando mi propio asistente al estilo Jarvis."
+      },
+      {
+        type: "h2",
+        id: "herramientas",
+        text: "Dos herramientas, una misma regla"
+      },
+      {
+        type: "p",
+        text: "Claude es el modelo de Anthropic; Devin, el agente de ingeniería de software de Cognition. Sirven para conversar sobre un problema, explorar código o encargar una tarea. La regla es la misma en todos los casos: lo que sale de ahí es una propuesta, y la responsabilidad sigue siendo de quien la entrega."
+      },
+      { type: "callout", text: "Delegar una tarea no es delegar el criterio." },
+      {
+        type: "h2",
+        id: "encargar",
+        text: "1. Encarga como a un compañero nuevo"
+      },
+      {
+        type: "p",
+        text: "Un agente no conoce tu proyecto ni lo que tienes en la cabeza. Cuanto más claro el encargo, menos hay que rehacer."
+      },
+      {
+        type: "list",
+        items: [
+          "Explica el objetivo y el porqué, no solo el cambio.",
+          "Di qué no debe tocar.",
+          "Define cómo se comprueba que está terminado."
+        ]
+      },
+      { type: "h2", id: "revisar", text: "2. Revisa antes de confiar" },
+      {
+        type: "p",
+        text: "El código que compila puede estar mal. Lee el diff, ejecuta las pruebas y mira el resultado en la pantalla donde lo verá el usuario. Y cuida los permisos: una herramienta no necesita acceso a producción ni a tus claves para ayudarte a escribir una función."
+      },
+      { type: "h2", id: "jarvis", text: "3. Mi propio Jarvis" },
+      {
+        type: "p",
+        text: "Además de usar asistentes de otros, estoy construyendo el mío. Sigue en desarrollo. Hacer uno propio obliga a responder preguntas que como usuario casi no te haces: qué puede hacer por su cuenta, a qué datos llega y cuándo tiene que pedir confirmación."
+      },
+      { type: "h2", id: "conclusion", text: "Conclusión" },
+      {
+        type: "p",
+        text: "La IA acelera mucho, pero no decide qué vale la pena construir ni responde por ello. Si quieres integrar IA en tu producto o en tu forma de trabajar, hablemos."
+      }
+    ],
+    date: "12 de diciembre de 2026",
+    published: true
+  },
+  {
     slug: "plantilla",
     title: "[TÍTULO DEL ARTÍCULO: claro y con la palabra clave]",
     excerpt:

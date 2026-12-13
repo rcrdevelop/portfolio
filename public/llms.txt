@@ -8,7 +8,7 @@
 - [Inicio](https://rcrdevelop.dev/): servicios, arquitectura y proyectos destacados
 - [Proyectos](https://rcrdevelop.dev/projects): todos los proyectos con stack y enlaces
 - [Sobre mí](https://rcrdevelop.dev/about): trayectoria, motivaciones y modalidades de trabajo
-- [Blog](https://rcrdevelop.dev/blog): artículos técnicos (pasarelas de pago, Cloud Run, Vue 3 + Quasar, trading y arquitectura, formularios serverless, sincronización de APIs)
+- [Blog](https://rcrdevelop.dev/blog): artículos técnicos (pasarelas de pago, Cloud Run, Vue 3 + Quasar, trading y arquitectura, formularios serverless, sincronización de APIs, programar con IA)
 - [Contacto](https://rcrdevelop.dev/contact): formulario de contacto
 
 ## Stack

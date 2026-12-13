@@ -542,6 +542,66 @@
       </text>
     </g>
 
+    <!-- IA -->
+    <g
+      v-else-if="slug === 'programar-con-ia-devin-claude-jarvis'"
+      fill="none"
+      stroke-linecap="round"
+    >
+      <g stroke="#7cc4ff" stroke-width="3">
+        <path d="M180 140H255M385 140H460" stroke-dasharray="2 10" />
+      </g>
+      <g stroke="#fff" stroke-width="2.5">
+        <rect x="50" y="100" width="130" height="80" rx="14" fill="#12121a" />
+        <rect x="460" y="100" width="130" height="80" rx="14" fill="#12121a" />
+        <circle cx="320" cy="140" r="62" :fill="`url(#${uid}-red)`" />
+      </g>
+      <text
+        x="115"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Devin
+      </text>
+      <text
+        x="525"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Claude
+      </text>
+      <text
+        x="320"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Jarvis
+      </text>
+      <text
+        x="320"
+        y="240"
+        fill="#6ee7a8"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        tú revisas ✓
+      </text>
+    </g>
+
     <!-- Trading → arquitectura -->
     <g v-else fill="none" stroke-linecap="round">
       <g stroke-width="3">
