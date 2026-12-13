@@ -528,6 +528,134 @@ export const posts: Post[] = [
     published: true
   },
   {
+    slug: "formulario-contacto-serverless",
+    title: "Un formulario de contacto serverless sin abrirle la puerta al spam",
+    excerpt:
+      "Cloud Functions, validación en el servidor y secretos fuera del código.",
+    category: "Cloud",
+    readMin: 5,
+    tags: ["serverless", "firebase", "seguridad"],
+    blocks: [
+      {
+        type: "lead",
+        text: "Un formulario de contacto parece lo más simple de un sitio. También es un punto público que cualquiera puede llamar, así que merece las mismas reglas que cualquier otra API."
+      },
+      { type: "h2", id: "arquitectura", text: "La arquitectura" },
+      {
+        type: "p",
+        text: "En un sitio estático no hay servidor propio al que enviar el formulario. La solución es pequeña: el navegador hace un POST a una ruta del mismo dominio, Firebase Hosting la redirige a una Cloud Function y la función envía el correo con un proveedor como Resend."
+      },
+      {
+        type: "code",
+        file: "flujo.txt",
+        code: "Navegador → POST /api/contact\nHosting   → Cloud Function\nFunción   → valida, limita y escapa\nResend    → correo a tu bandeja"
+      },
+      { type: "h2", id: "validacion", text: "1. Valida en el servidor" },
+      {
+        type: "p",
+        text: "La validación del navegador es comodidad para quien escribe, no seguridad. Todo lo que llega a la función se trata como texto desconocido."
+      },
+      {
+        type: "list",
+        items: [
+          "Acepta solo el método POST.",
+          "Recorta cada campo a una longitud máxima.",
+          "Quita los saltos de línea de lo que vaya a una cabecera, como el asunto.",
+          "Escapa el contenido antes de meterlo en el HTML del correo."
+        ]
+      },
+      { type: "h2", id: "spam", text: "2. Frena a los bots" },
+      {
+        type: "p",
+        text: "Un campo oculto, llamado honeypot, atrapa a muchos bots sin pedirle nada a las personas: si llega relleno, respondes que todo fue bien y no envías nada. Súmale un límite de envíos por IP."
+      },
+      {
+        type: "code",
+        file: "contact.js",
+        code: "if (body.website) {\n  return res.status(200).json({ ok: true });\n}"
+      },
+      {
+        type: "callout",
+        text: "Un límite guardado en memoria vale por instancia: ayuda, pero no es una garantía. Si el abuso importa, guárdalo en un almacén compartido."
+      },
+      {
+        type: "h2",
+        id: "secretos",
+        text: "3. Los secretos, fuera del repositorio"
+      },
+      {
+        type: "p",
+        text: "La clave del proveedor de correo nunca va en el frontend ni en Git. Guárdala en el gestor de secretos de la plataforma y léela solo dentro de la función."
+      },
+      { type: "h2", id: "conclusion", text: "Conclusión" },
+      {
+        type: "p",
+        text: "Validar, limitar y esconder las claves: tres hábitos que convierten un formulario en una API pequeña y bien cuidada."
+      }
+    ],
+    date: "12 de diciembre de 2026",
+    published: true
+  },
+  {
+    slug: "sincronizar-datos-api-sin-duplicados",
+    title: "Sincronizar datos de una API externa sin duplicar ni perder nada",
+    excerpt:
+      "Cursores, claves únicas y reintentos para sincronizaciones que se pueden repetir.",
+    category: "Backend",
+    readMin: 5,
+    tags: ["integraciones", "apis", "backend"],
+    blocks: [
+      {
+        type: "lead",
+        text: "Traer datos de otro servicio es fácil la primera vez. Lo difícil es hacerlo cada pocos minutos, con fallos de red de por medio, y que tu base de datos siga diciendo la verdad."
+      },
+      { type: "h2", id: "repetible", text: "1. Que repetir no haga daño" },
+      {
+        type: "p",
+        text: "Una sincronización va a ejecutarse dos veces sobre los mismos datos. Guarda el identificador que da el proveedor, ponle una restricción única y usa un upsert: si el registro existe, se actualiza; si no, se crea."
+      },
+      {
+        type: "code",
+        file: "upsert.sql",
+        code: "INSERT INTO operaciones (cuenta_id, externo_id, importe, actualizado_en)\nVALUES ($1, $2, $3, $4)\nON CONFLICT (cuenta_id, externo_id)\nDO UPDATE SET importe = EXCLUDED.importe,\n              actualizado_en = EXCLUDED.actualizado_en;"
+      },
+      { type: "h2", id: "cursor", text: "2. Avanza con un cursor" },
+      {
+        type: "p",
+        text: "Pedir todo el historial en cada pasada es lento y gasta tu cuota. Guarda hasta dónde llegaste y pide solo lo nuevo o lo modificado."
+      },
+      {
+        type: "list",
+        items: [
+          "Avanza el cursor después de guardar la página, no antes.",
+          "Pide un pequeño solape hacia atrás: el upsert absorbe los repetidos.",
+          "Recorre todas las páginas antes de dar la pasada por terminada."
+        ]
+      },
+      { type: "h2", id: "errores", text: "3. Espera los errores" },
+      {
+        type: "p",
+        text: "Habrá límites de peticiones, tiempos de espera y respuestas a medias. Reintenta con esperas crecientes, respeta la cabecera Retry-After y distingue un fallo temporal de una credencial revocada, que no se arregla insistiendo."
+      },
+      {
+        type: "callout",
+        text: "Pide siempre el permiso mínimo. Si solo necesitas leer, usa credenciales de solo lectura."
+      },
+      { type: "h2", id: "conciliar", text: "4. Concilia de vez en cuando" },
+      {
+        type: "p",
+        text: "El cursor no ve todo: algunos servicios borran o corrigen registros antiguos. Una tarea periódica que compare totales y rangos recientes detecta las diferencias antes que tu usuario."
+      },
+      { type: "h2", id: "conclusion", text: "Conclusión" },
+      {
+        type: "p",
+        text: "Identificadores únicos, cursor prudente y reintentos con criterio. Con eso, una sincronización puede fallar a medias y recuperarse sola en la siguiente pasada."
+      }
+    ],
+    date: "12 de diciembre de 2026",
+    published: true
+  },
+  {
     slug: "plantilla",
     title: "[TÍTULO DEL ARTÍCULO: claro y con la palabra clave]",
     excerpt:

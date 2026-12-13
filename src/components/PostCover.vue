@@ -398,6 +398,150 @@
       </g>
     </g>
 
+    <!-- Formulario serverless -->
+    <g
+      v-else-if="slug === 'formulario-contacto-serverless'"
+      fill="none"
+      stroke-linecap="round"
+    >
+      <g stroke="#fff" stroke-width="2.5">
+        <rect x="50" y="100" width="130" height="80" rx="14" fill="#12121a" />
+        <rect x="255" y="100" width="130" height="80" rx="14" fill="#12121a" />
+        <rect
+          x="460"
+          y="100"
+          width="130"
+          height="80"
+          rx="14"
+          :fill="`url(#${uid}-red)`"
+        />
+      </g>
+      <text
+        x="115"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Formulario
+      </text>
+      <text
+        x="320"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Función
+      </text>
+      <text
+        x="525"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Correo ✉
+      </text>
+      <path
+        d="M182 140H252"
+        stroke="#7cc4ff"
+        stroke-width="3"
+        :marker-end="`url(#${uid}-ar)`"
+      />
+      <path
+        d="M387 140H457"
+        stroke="#7cc4ff"
+        stroke-width="3"
+        :marker-end="`url(#${uid}-ar)`"
+      />
+      <text
+        x="320"
+        y="225"
+        fill="#6ee7a8"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        validar · limitar · escapar
+      </text>
+    </g>
+
+    <!-- Sincronización de APIs -->
+    <g
+      v-else-if="slug === 'sincronizar-datos-api-sin-duplicados'"
+      fill="none"
+      stroke-linecap="round"
+    >
+      <g stroke="#fff" stroke-width="2.5">
+        <rect x="90" y="100" width="130" height="80" rx="14" fill="#12121a" />
+        <rect x="420" y="100" width="130" height="80" rx="14" fill="#12121a" />
+      </g>
+      <text
+        x="155"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        API externa
+      </text>
+      <text
+        x="485"
+        y="145"
+        fill="#fff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        Tu base
+      </text>
+      <path
+        d="M205 92Q320 30 432 90"
+        stroke="#7cc4ff"
+        stroke-width="3"
+        :marker-end="`url(#${uid}-ar)`"
+      />
+      <path
+        d="M435 190Q320 250 208 192"
+        stroke="#7cc4ff"
+        stroke-width="3"
+        :marker-end="`url(#${uid}-ar)`"
+      />
+      <text
+        x="320"
+        y="145"
+        fill="#6ee7a8"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        upsert ✓
+      </text>
+      <text
+        x="320"
+        y="250"
+        fill="#7cc4ff"
+        font-family="monospace"
+        font-size="15"
+        text-anchor="middle"
+        stroke="none"
+      >
+        cursor
+      </text>
+    </g>
+
     <!-- Trading → arquitectura -->
     <g v-else fill="none" stroke-linecap="round">
       <g stroke-width="3">
